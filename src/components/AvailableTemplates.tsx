@@ -273,7 +273,15 @@ const LaptopCard: React.FC<{
   );
 };
 
-export const AvailableTemplates: React.FC = () => {
+export interface AvailableTemplatesProps {
+  title?: string;
+  subtitle?: string;
+}
+
+export const AvailableTemplates: React.FC<AvailableTemplatesProps> = ({
+  title = 'Available Templates',
+  subtitle = 'Pick a laptop, see the site. Click any template to explore live interactive designs built for Indian businesses.',
+}) => {
   const shelfRef = useRef<HTMLDivElement>(null);
 
   const scrollShelf = (offset: number) => {
@@ -285,10 +293,10 @@ export const AvailableTemplates: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
-            Available Templates
+            {title}
           </h2>
           <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
-            Pick a laptop, see the site. Click any template to explore live interactive designs built for Indian businesses.
+            {subtitle}
           </p>
         </div>
 

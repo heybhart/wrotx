@@ -12,6 +12,7 @@ import { TourTravelLanding } from '../components/TourTravelLanding';
 import { AiCallingAgentsLanding } from '../components/AiCallingAgentsLanding';
 import { WhatsappAutomationLanding } from '../components/WhatsappAutomationLanding';
 import { AiAgentDevelopmentLanding } from '../components/AiAgentDevelopmentLanding';
+import { WebsiteDevelopmentLanding } from '../components/WebsiteDevelopmentLanding';
 import { PageHead } from '../components/PageHead';
 import { getServicePageMeta } from '../config/seo';
 import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
@@ -51,6 +52,10 @@ export const ServiceLandingPage: React.FC<{ page: ServicePageData }> = ({ page }
 
   if (page.slug === '/ai-agent-development') {
     return <AiAgentDevelopmentLanding page={page} />;
+  }
+
+  if (page.slug === '/website-development-mumbai') {
+    return <WebsiteDevelopmentLanding page={page} />;
   }
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
