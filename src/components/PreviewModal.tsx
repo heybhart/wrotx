@@ -4,10 +4,11 @@ import { usePreviewModal } from '../context/PreviewModalContext';
 import { COUNTRIES, DEFAULT_COUNTRY, type CountryItem } from '../data/countries';
 import { SITE_CONFIG } from '../config/site';
 
-const WEBSITE_NEEDS = [
+const OTHER_NEEDS = [
   'Website',
+  'Apps',
+  'Software',
   'Online store',
-  'Web app',
   'Redesign',
   'Other',
 ];
@@ -23,7 +24,7 @@ const VOICE_NEEDS = [
 export const PreviewModal: React.FC = () => {
   const { isOpen, defaultType, closePreviewModal } = usePreviewModal();
 
-  const [enquiryType, setEnquiryType] = useState<'website' | 'voice'>('website');
+  const [enquiryType, setEnquiryType] = useState<'website' | 'voice'>('voice');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([]);
@@ -41,7 +42,7 @@ export const PreviewModal: React.FC = () => {
   const countryDropdownRef = useRef<HTMLDivElement>(null);
   const countrySearchInputRef = useRef<HTMLInputElement>(null);
 
-  const currentNeeds = enquiryType === 'website' ? WEBSITE_NEEDS : VOICE_NEEDS;
+  const currentNeeds = enquiryType === 'voice' ? VOICE_NEEDS : OTHER_NEEDS;
 
   const handleTabChange = (type: 'website' | 'voice') => {
     setEnquiryType(type);
@@ -118,9 +119,9 @@ export const PreviewModal: React.FC = () => {
     setErrorMessage('');
 
     const lines = [
-      `Hi ${SITE_CONFIG.brandName}! I would like to get my free ${enquiryType === 'website' ? 'website demo preview' : 'AI voice demo'}.`,
+      `Hi ${SITE_CONFIG.brandName}! I would like to get my free ${enquiryType === 'voice' ? 'AI voice demo' : 'project demo preview'}.`,
       ``,
-      `Demo Type: ${enquiryType === 'website' ? 'Website' : 'AI Voice Demo'}`,
+      `Demo Type: ${enquiryType === 'voice' ? 'AI Voice Demo' : 'Other (Software, Website & More)'}`,
       `Name: ${name.trim()}`,
       email.trim() ? `Email: ${email.trim()}` : null,
       selectedNeeds.length > 0 ? `Looking for: ${selectedNeeds.join(', ')}` : null,
@@ -158,8 +159,8 @@ export const PreviewModal: React.FC = () => {
           name: name.trim(),
           email: email.trim(),
           phone: fullPhone,
-          service: `Demo Preview (${enquiryType === 'website' ? 'Website' : 'AI Voice Demo'})`,
-          projectDetails: `Demo Type: ${enquiryType === 'website' ? 'Website' : 'AI Voice Demo'}\nNeeds: ${selectedNeeds.join(', ') || 'Not specified'}\nBrief: ${brief.trim() || 'None provided'}`,
+          service: `Demo Preview (${enquiryType === 'voice' ? 'AI Voice Demo' : 'Software, Website & More'})`,
+          projectDetails: `Demo Type: ${enquiryType === 'voice' ? 'AI Voice Demo' : 'Other (Software, Website & More)'}\nNeeds: ${selectedNeeds.join(', ') || 'Not specified'}\nBrief: ${brief.trim() || 'None provided'}`,
         }),
       });
 
@@ -223,7 +224,7 @@ export const PreviewModal: React.FC = () => {
               Preview request received!
             </h3>
             <p className="font-sans text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
-              Thank you {name}. Our team will review your business details and send your free {enquiryType === 'website' ? 'homepage design' : 'AI voice'} preview within one working day.
+              Thank you {name}. Our team will review your business details and send your free {enquiryType === 'voice' ? 'AI voice' : 'project'} preview within one working day.
             </p>
             <div className="pt-2">
               <button
@@ -249,38 +250,7 @@ export const PreviewModal: React.FC = () => {
                 SELECT DEMO TYPE
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {/* Option 1: Website */}
-                <button
-                  type="button"
-                  onClick={() => handleTabChange('website')}
-                  className={`text-left p-4 rounded-2xl relative transition-all border ${
-                    enquiryType === 'website'
-                      ? 'bg-slate-950 text-white border-slate-950 shadow-md'
-                      : 'bg-white dark:bg-slate-900/40 text-slate-900 dark:text-white border-slate-200 dark:border-white/10 hover:border-slate-300'
-                  }`}
-                >
-                  <span
-                    className={`w-3 h-3 rounded-full absolute top-4 right-4 ${
-                      enquiryType === 'website'
-                        ? 'bg-[#ff6b00]'
-                        : 'border-2 border-slate-300 dark:border-white/30'
-                    }`}
-                  />
-                  <div className="font-display text-base font-bold leading-tight">
-                    Website
-                  </div>
-                  <div
-                    className={`font-sans text-xs mt-1 ${
-                      enquiryType === 'website'
-                        ? 'text-slate-300'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    A website, online store or app
-                  </div>
-                </button>
-
-                {/* Option 2: AI Voice Demo */}
+                {/* Option 1: AI Voice Demo */}
                 <button
                   type="button"
                   onClick={() => handleTabChange('voice')}
@@ -308,6 +278,37 @@ export const PreviewModal: React.FC = () => {
                     }`}
                   >
                     Voice calling agent for your business
+                  </div>
+                </button>
+
+                {/* Option 2: Other (Software, website and more) */}
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('website')}
+                  className={`text-left p-4 rounded-2xl relative transition-all border ${
+                    enquiryType === 'website'
+                      ? 'bg-slate-950 text-white border-slate-950 shadow-md'
+                      : 'bg-white dark:bg-slate-900/40 text-slate-900 dark:text-white border-slate-200 dark:border-white/10 hover:border-slate-300'
+                  }`}
+                >
+                  <span
+                    className={`w-3 h-3 rounded-full absolute top-4 right-4 ${
+                      enquiryType === 'website'
+                        ? 'bg-[#ff6b00]'
+                        : 'border-2 border-slate-300 dark:border-white/30'
+                    }`}
+                  />
+                  <div className="font-display text-base font-bold leading-tight">
+                    Other
+                  </div>
+                  <div
+                    className={`font-sans text-xs mt-1 ${
+                      enquiryType === 'website'
+                        ? 'text-slate-300'
+                        : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    Software, website and more
                   </div>
                 </button>
               </div>

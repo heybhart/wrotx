@@ -11,12 +11,10 @@ const PreviewModalContext = createContext<PreviewModalContextType | undefined>(u
 
 export const PreviewModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [defaultType, setDefaultType] = useState<'website' | 'voice'>('website');
+  const [defaultType, setDefaultType] = useState<'website' | 'voice'>('voice');
 
   const openPreviewModal = useCallback((type?: 'website' | 'voice') => {
-    if (type) {
-      setDefaultType(type);
-    }
+    setDefaultType(type || 'voice');
     setIsOpen(true);
   }, []);
 

@@ -84,14 +84,14 @@ const SERVICE_COLUMNS: ServiceColumn[] = [
     icon: Bot,
     links: [
       {
-        label: 'AI Agent Development',
-        href: '/ai-agent-development',
-        desc: 'Multi-language AI assistants for operations',
-      },
-      {
         label: 'AI Voice Calling Agents',
         href: '/ai-calling-agents',
         desc: 'Automated phone calling and qualification',
+      },
+      {
+        label: 'AI Agent Development',
+        href: '/ai-agent-development',
+        desc: 'Multi-language AI assistants for operations',
       },
       {
         label: 'WhatsApp Automation',
@@ -809,18 +809,18 @@ export const Header: React.FC = () => {
                   Banking & Fintech Solutions
                 </Link>
                 <Link
-                  to="/ai-agent-development"
-                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  AI Agent Development
-                </Link>
-                <Link
                   to="/ai-calling-agents"
                   className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   AI Voice Calling Agents
+                </Link>
+                <Link
+                  to="/ai-agent-development"
+                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  AI Agent Development
                 </Link>
                 <Link
                   to="/whatsapp-automation"

@@ -6,8 +6,10 @@ import { ProcessStepsGrid } from '../components/HowItWorks';
 import { WebsiteWhoItIsFor } from '../components/WebsiteWhoItIsFor';
 import { AvailableTemplates } from '../components/AvailableTemplates';
 import { BankingFinanceLanding } from '../components/BankingFinanceLanding';
+import { BankingFintechLanding } from '../components/BankingFintechLanding';
 import { StartupLanding } from '../components/StartupLanding';
 import { TourTravelLanding } from '../components/TourTravelLanding';
+import { AiCallingAgentsLanding } from '../components/AiCallingAgentsLanding';
 import { PageHead } from '../components/PageHead';
 import { getServicePageMeta } from '../config/seo';
 import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
@@ -25,12 +27,20 @@ export const ServiceLandingPage: React.FC<{ page: ServicePageData }> = ({ page }
     return <BankingFinanceLanding page={page} />;
   }
 
+  if (page.slug === '/banking-fintech-solutions') {
+    return <BankingFintechLanding page={page} />;
+  }
+
   if (page.slug === '/startup-websites') {
     return <StartupLanding page={page} />;
   }
 
   if (page.slug === '/tour-travel-websites') {
     return <TourTravelLanding page={page} />;
+  }
+
+  if (page.slug === '/ai-calling-agents') {
+    return <AiCallingAgentsLanding page={page} />;
   }
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);

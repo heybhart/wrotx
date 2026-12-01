@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface LaptopTemplateItem {
   name: string;
@@ -273,27 +274,54 @@ const LaptopCard: React.FC<{
 };
 
 export const AvailableTemplates: React.FC = () => {
+  const shelfRef = useRef<HTMLDivElement>(null);
+
+  const scrollShelf = (offset: number) => {
+    shelfRef.current?.scrollBy({ left: offset, behavior: 'smooth' });
+  };
+
   return (
-    <section id="available-templates" className="space-y-8 sm:space-y-10 scroll-mt-24">
-      <div>
-        <div className="inline-flex items-center gap-2 font-mono text-xs uppercase font-bold text-[#006e27] dark:text-[#00fe66] mb-2">
-          <span className="w-2 h-2 rounded-full bg-[#00fe66] animate-pulse" />
-          Live Demos
+    <section id="available-templates" className="space-y-6 sm:space-y-8 scroll-mt-24">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
+            Available Templates
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
+            Pick a laptop, see the site. Click any template to explore live interactive designs built for Indian businesses.
+          </p>
         </div>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
-          Available Templates
-        </h2>
-        <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
-          Pick a laptop, see the site. Click any template to explore live interactive designs built for Indian businesses.
-        </p>
+
+        <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() => scrollShelf(-360)}
+            className="w-10 h-10 rounded-full border border-slate-300 dark:border-white/20 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shadow-xs active:scale-95"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft size={18} strokeWidth={2.4} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollShelf(360)}
+            className="w-10 h-10 rounded-full border border-slate-300 dark:border-white/20 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shadow-xs active:scale-95"
+            aria-label="Scroll right"
+          >
+            <ChevronRight size={18} strokeWidth={2.4} />
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 sm:gap-y-14">
+      <div
+        ref={shelfRef}
+        className="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth pb-8 pt-4 -mx-4 px-4 sm:-mx-6 sm:px-6 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"
+      >
         {TEMPLATES.map((tpl) => (
-          <LaptopCard
-            key={tpl.name}
-            template={tpl}
-          />
+          <div key={tpl.name} className="flex-none w-[300px] sm:w-[340px] md:w-[370px] px-2 snap-start">
+            <LaptopCard
+              template={tpl}
+            />
+          </div>
         ))}
       </div>
     </section>
