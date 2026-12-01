@@ -10,6 +10,8 @@ import { BankingFintechLanding } from '../components/BankingFintechLanding';
 import { StartupLanding } from '../components/StartupLanding';
 import { TourTravelLanding } from '../components/TourTravelLanding';
 import { AiCallingAgentsLanding } from '../components/AiCallingAgentsLanding';
+import { WhatsappAutomationLanding } from '../components/WhatsappAutomationLanding';
+import { AiAgentDevelopmentLanding } from '../components/AiAgentDevelopmentLanding';
 import { PageHead } from '../components/PageHead';
 import { getServicePageMeta } from '../config/seo';
 import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
@@ -41,6 +43,14 @@ export const ServiceLandingPage: React.FC<{ page: ServicePageData }> = ({ page }
 
   if (page.slug === '/ai-calling-agents') {
     return <AiCallingAgentsLanding page={page} />;
+  }
+
+  if (page.slug === '/whatsapp-automation') {
+    return <WhatsappAutomationLanding page={page} />;
+  }
+
+  if (page.slug === '/ai-agent-development') {
+    return <AiAgentDevelopmentLanding page={page} />;
   }
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
