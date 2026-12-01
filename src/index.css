@@ -10492,6 +10492,200 @@ a, button {
   text-align: center;
 }
 
+/* ==========================================================================
+   WrotX Contact Hero (.ct-hero)
+   ========================================================================== */
+.ct-hero {
+  --ct-lime: #7fb812;
+  font-family: "Inter", Arial, sans-serif;
+  position: relative;
+}
+
+.dark .ct-hero {
+  --ct-lime: #c9f36a;
+}
+
+.ct-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--ct-lime);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ct-title {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: clamp(58px, 11vw, 145px);
+  letter-spacing: -0.095em;
+  line-height: 0.84;
+  font-weight: 900;
+  margin: 26px 0 27px;
+  text-transform: uppercase;
+}
+
+.ct-title span {
+  color: var(--ct-lime);
+}
+
+.ct-dot {
+  height: 8px;
+  width: 8px;
+  background: var(--ct-lime);
+  border-radius: 50%;
+  box-shadow: 0 0 15px #c9f36a90;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ct-orb {
+  position: absolute;
+  z-index: 10;
+  width: clamp(135px, 16vw, 220px);
+  height: clamp(135px, 16vw, 220px);
+  border-radius: 50%;
+  right: -6%;
+  top: -12%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #e8ffb4 0%,
+    #a7d34f 13%,
+    #45572c 38%,
+    #171c12 68%,
+    transparent 72%
+  );
+  filter: drop-shadow(0 0 35px #b3e75a30);
+  opacity: 0.72;
+  animation: ct-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ct-float {
+  50% {
+    transform: translateY(-14px) rotate(12deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .ct-title {
+    font-size: clamp(54px, 15vw, 95px);
+    margin-top: 28px;
+  }
+  .ct-orb {
+    width: 110px;
+    height: 110px;
+    right: -10px;
+    top: -16px;
+    opacity: 0.58;
+  }
+}
+
+/* Split Contact Card sliding & cross-fade engine */
+#card-stage h2.ct-card-heading {
+  font-family: "Inter", "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 3.8vw, 52px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+.ct-gpu-accel {
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+@media (min-width: 1024px) {
+  #card-stage.is-preview-mode #panel-white-content {
+    transform: translate3d(calc(100% + 1.5rem), 0, 0);
+  }
+  #card-stage.is-preview-mode #panel-yellow-container {
+    transform: translate3d(calc(-100% - 1.5rem), 0, 0);
+  }
+}
+
+/* Full-card yellow takeover overlay after inquiry/preview submission */
+#panel-yellow-takeover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 26px;
+  clip-path: inset(50% 0 0 0 round 26px);
+  opacity: 0;
+  pointer-events: none;
+  transition: clip-path 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease;
+  will-change: clip-path, opacity;
+}
+
+@media (min-width: 1024px) {
+  #panel-yellow-takeover {
+    clip-path: inset(0 0 0 calc(50% + 0.75rem) round 26px);
+  }
+  #card-stage.is-preview-mode #panel-yellow-takeover {
+    clip-path: inset(0 calc(50% + 0.75rem) 0 0 round 26px);
+  }
+}
+
+#card-stage.is-submitted-mode #panel-yellow-takeover {
+  clip-path: inset(0 0 0 0 round 26px);
+  opacity: 1;
+  pointer-events: auto;
+  transition: clip-path 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 120ms ease;
+}
+
+@keyframes ct-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ct-success-pop {
+  animation: ct-pop-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.ct-content-layer {
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.ct-layer-inactive {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.ct-layer-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  position: relative;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-content-layer,
+  #panel-white-content,
+  #panel-yellow-container,
+  #panel-yellow-takeover,
+  .ct-success-pop {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
 
 
 
