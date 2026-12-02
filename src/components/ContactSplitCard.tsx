@@ -310,15 +310,15 @@ export const ContactSplitCard: React.FC = () => {
       {/* Subtle Ambient Halo Elements (refracted through liquid glass card) */}
       <div
         aria-hidden="true"
-        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#ffe500]/25 dark:bg-[#ffe500]/10 blur-3xl pointer-events-none"
+        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#7fb812]/20 dark:bg-[#c9f36a]/10 blur-3xl pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#00fe66]/20 dark:bg-[#00fe66]/10 blur-3xl pointer-events-none"
+        className="absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#00fe66]/18 dark:bg-[#00fe66]/10 blur-3xl pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[300px] rounded-full bg-sky-400/15 dark:bg-[#D9480F]/10 blur-3xl pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[300px] rounded-full bg-sky-400/15 dark:bg-[#7fb812]/10 blur-3xl pointer-events-none"
       />
 
       <div
@@ -336,7 +336,7 @@ export const ContactSplitCard: React.FC = () => {
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-semibold'
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-[#ffe500]" />
+            <span className="w-2 h-2 rounded-full bg-[#7fb812] dark:bg-[#c9f36a]" />
             <span>Contact Us</span>
           </button>
 
@@ -470,7 +470,7 @@ export const ContactSplitCard: React.FC = () => {
                     >
                       <Sparkles
                         size={17}
-                        className="text-[#ffe500] dark:text-[#D9480F] group-hover:rotate-12 transition-transform"
+                        className="text-[#c9f36a] dark:text-[#7fb812] group-hover:rotate-12 transition-transform"
                       />
                       <span className="font-display text-sm font-bold">
                         Get Free Preview Instead
@@ -495,7 +495,7 @@ export const ContactSplitCard: React.FC = () => {
                       <br />
                       Before You Spend
                       <br />
-                      <span className="text-[#a89300] dark:text-[#ffe500]">A Rupee.</span>
+                      <span className="text-[#7fb812] dark:text-[#c9f36a]">A Rupee.</span>
                     </h2>
                     <p className="font-sans text-[15px] sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-md">
                       Get a custom website preview for your business,
@@ -518,10 +518,10 @@ export const ContactSplitCard: React.FC = () => {
               </div>
             </div>
 
-            {/* PANEL 2: Vivid Yellow Container (Slides right <-> left smoothly) */}
+            {/* PANEL 2: Vivid Lime Container matching HAPPEN accent (Slides right <-> left smoothly) */}
             <div
               id="panel-yellow-container"
-              className="w-full bg-[#ffe500] text-[#131b2e] rounded-[26px] p-6 md:p-9 flex flex-col justify-between shadow-[0_12px_36px_rgba(254,228,0,0.35)] ct-gpu-accel transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] relative overflow-hidden"
+              className="w-full bg-[#7fb812] dark:bg-[#c9f36a] text-[#131b2e] rounded-[26px] p-6 md:p-9 flex flex-col justify-between shadow-[0_12px_36px_rgba(127,184,18,0.28)] dark:shadow-[0_12px_36px_rgba(201,243,106,0.25)] ct-gpu-accel transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] relative overflow-hidden"
             >
               <div className="relative w-full h-full flex flex-col justify-between">
                 {/* FORM 1: Contact Form */}
@@ -535,7 +535,7 @@ export const ContactSplitCard: React.FC = () => {
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="contact-split-name"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Your name
                       </label>
@@ -546,14 +546,14 @@ export const ContactSplitCard: React.FC = () => {
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder="Name"
-                        className="w-full px-4 py-3 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs"
+                        className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="contact-split-phone"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Your Phone
                       </label>
@@ -564,14 +564,14 @@ export const ContactSplitCard: React.FC = () => {
                         value={contactPhone}
                         onChange={(e) => setContactPhone(e.target.value)}
                         placeholder="Phone or WhatsApp"
-                        className="w-full px-4 py-3 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs"
+                        className="w-full px-4 py-3 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="contact-split-service"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Services
                       </label>
@@ -581,7 +581,7 @@ export const ContactSplitCard: React.FC = () => {
                           required
                           value={contactService}
                           onChange={(e) => setContactService(e.target.value)}
-                          className="w-full appearance-none px-4 py-3 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs pr-10 cursor-pointer"
+                          className="w-full appearance-none px-4 py-3 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs pr-10 cursor-pointer"
                         >
                           <option value="" disabled>
                             Select a service
@@ -594,7 +594,7 @@ export const ContactSplitCard: React.FC = () => {
                         </select>
                         <ChevronDown
                           size={19}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#4b4731]"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#131b2e]"
                         />
                       </div>
                     </div>
@@ -602,9 +602,9 @@ export const ContactSplitCard: React.FC = () => {
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="contact-split-brief"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
-                        Project brief <span className="font-normal opacity-75">(optional)</span>
+                        Project brief <span className="font-normal opacity-80">(optional)</span>
                       </label>
                       <textarea
                         id="contact-split-brief"
@@ -612,7 +612,7 @@ export const ContactSplitCard: React.FC = () => {
                         value={contactBrief}
                         onChange={(e) => setContactBrief(e.target.value)}
                         placeholder="Tell us a little about what you want to build"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs resize-none"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs resize-none"
                       />
                     </div>
                   </div>
@@ -641,10 +641,10 @@ export const ContactSplitCard: React.FC = () => {
                 >
                   <div className="flex flex-col gap-3.5">
                     <div className="flex items-center justify-between pb-1">
-                      <span className="font-display text-base font-extrabold text-[#504700]">
+                      <span className="font-display text-base font-extrabold text-[#131b2e]">
                         Free Interactive Draft
                       </span>
-                      <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/75 text-[#131b2e] font-bold uppercase tracking-wider">
+                      <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/85 text-[#131b2e] font-bold uppercase tracking-wider">
                         48h Delivery
                       </span>
                     </div>
@@ -652,7 +652,7 @@ export const ContactSplitCard: React.FC = () => {
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="preview-split-business"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Business Name
                       </label>
@@ -663,14 +663,14 @@ export const ContactSplitCard: React.FC = () => {
                         value={previewBusiness}
                         onChange={(e) => setPreviewBusiness(e.target.value)}
                         placeholder="Your Company or Brand Name"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="preview-split-industry"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Field / Industry
                       </label>
@@ -681,14 +681,14 @@ export const ContactSplitCard: React.FC = () => {
                         value={previewIndustry}
                         onChange={(e) => setPreviewIndustry(e.target.value)}
                         placeholder="Clinic, Real Estate, Travel, E-commerce, SaaS"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="preview-split-phone"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Phone / WhatsApp Number
                       </label>
@@ -699,14 +699,14 @@ export const ContactSplitCard: React.FC = () => {
                         value={previewPhone}
                         onChange={(e) => setPreviewPhone(e.target.value)}
                         placeholder="Phone or WhatsApp number"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="preview-split-desc"
-                        className="font-display text-sm font-bold text-[#504700] tracking-tight"
+                        className="font-display text-sm font-bold text-[#131b2e] tracking-tight"
                       >
                         Description
                       </label>
@@ -717,7 +717,7 @@ export const ContactSplitCard: React.FC = () => {
                         value={previewDesc}
                         onChange={(e) => setPreviewDesc(e.target.value)}
                         placeholder="Tell us about your business goals and what you need on your site"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/85 focus:bg-white text-[#131b2e] placeholder:text-[#4b4731]/70 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#504700] transition-all shadow-xs resize-none"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/90 focus:bg-white text-[#131b2e] placeholder:text-slate-500 font-sans text-[15px] outline-none focus:ring-2 focus:ring-[#131b2e] transition-all shadow-xs resize-none"
                       />
                     </div>
                   </div>
@@ -757,12 +757,12 @@ export const ContactSplitCard: React.FC = () => {
               )}
             </div>
 
-            {/* FULL-CARD YELLOW SUCCESS TAKEOVER (Expands smoothly on submission) */}
+            {/* FULL-CARD LIME SUCCESS TAKEOVER (Expands smoothly on submission) */}
             <div
               id="panel-yellow-takeover"
               aria-live="polite"
               aria-hidden={!isCurrentSubmitted}
-              className="bg-[#ffe500] text-[#131b2e] p-8 sm:p-12 flex flex-col items-center justify-center text-center shadow-[0_18px_48px_rgba(254,228,0,0.38)]"
+              className="bg-[#7fb812] dark:bg-[#c9f36a] text-[#131b2e] p-8 sm:p-12 flex flex-col items-center justify-center text-center shadow-[0_18px_48px_rgba(127,184,18,0.32)] dark:shadow-[0_18px_48px_rgba(201,243,106,0.28)]"
             >
               {isCurrentSubmitted && (
                 <div className="max-w-xl mx-auto flex flex-col items-center">
@@ -776,7 +776,7 @@ export const ContactSplitCard: React.FC = () => {
                       : 'Your Inquiry Has Been Sent.'}
                   </h2>
 
-                  <p className="font-sans text-base sm:text-[17px] text-[#3a3400] leading-relaxed font-medium mb-8">
+                  <p className="font-sans text-base sm:text-[17px] text-[#131b2e]/90 leading-relaxed font-medium mb-8">
                     {isPreview
                       ? 'Thank you for sharing your business brief with WrotX. Our team is reviewing your details and will send your custom 48-hour interactive preview directly on WhatsApp. Please wait for our response — you can send another request after 24 hours.'
                       : 'Thank you for reaching out to WrotX. Our team has received your inquiry and will get back to you on WhatsApp or phone shortly. Please wait for our response — you can send another inquiry after 24 hours.'}
@@ -799,14 +799,14 @@ export const ContactSplitCard: React.FC = () => {
                       onClick={() => switchMode('preview')}
                       className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#131b2e] text-white hover:bg-[#283044] text-sm font-bold shadow-md transition-all cursor-pointer active:scale-95"
                     >
-                      <Sparkles size={16} className="text-[#ffe500]" />
+                      <Sparkles size={16} className="text-[#c9f36a]" />
                       <span className="font-display font-bold">
                         Also Request Your Free 48h Preview
                       </span>
                       <ArrowRight size={16} />
                     </button>
                   ) : (
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#504700] font-bold">
+                    <p className="font-mono text-xs uppercase tracking-wider text-[#131b2e]/85 font-bold">
                       Both your inquiry &amp; free preview request are queued with our team.
                     </p>
                   )}
