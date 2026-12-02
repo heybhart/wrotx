@@ -11625,6 +11625,12 @@ a, button {
   inset: -26px;
   border-radius: 50%;
   border: 2px dashed #ffb98c;
+  pointer-events: none;
+}
+
+.swx-sun > * {
+  position: relative;
+  z-index: 1;
 }
 
 .swx-sun h2 {
@@ -11846,16 +11852,1065 @@ a, button {
   }
 }
 
+/* ==========================================================================
+   WrotX Banking & Finance Websites Landing (.bfw-page)
+   Matches wrotx-banking-finance-websites.html while preserving host bg theme
+   ========================================================================== */
+.bfw-page {
+  --bfw-ink: #12302a;
+  --bfw-mut: #566a64;
+  --bfw-line: #dde8e4;
+  --bfw-g: #0d6b53;
+  --bfw-gl: #e9f5f0;
+  --bfw-cu: #c2703d;
+  --bfw-cul: #fbeee4;
+  --bfw-bl: #bfdacf;
+  --bfw-card: #ffffff;
+  --bfw-arch-top: #f2faf6;
+  --bfw-track: #e1ece8;
+  --bfw-pb: #e8f0ed;
+  --bfw-dot: #b7cbc4;
+  --bfw-donut-bg: #f0d3bd;
+  background: transparent;
+  color: var(--bfw-ink);
+  font: 400 17px/1.65 "Red Hat Text", system-ui, sans-serif;
+  overflow-x: hidden;
+}
 
+.dark .bfw-page {
+  --bfw-ink: #f1f5f9;
+  --bfw-mut: #94a3b8;
+  --bfw-line: rgba(255, 255, 255, 0.14);
+  --bfw-g: #10b981;
+  --bfw-gl: rgba(16, 185, 129, 0.14);
+  --bfw-cu: #ea8c55;
+  --bfw-cul: rgba(234, 140, 85, 0.16);
+  --bfw-bl: rgba(16, 185, 129, 0.42);
+  --bfw-card: #0f172a;
+  --bfw-arch-top: rgba(16, 185, 129, 0.14);
+  --bfw-track: rgba(255, 255, 255, 0.16);
+  --bfw-pb: rgba(255, 255, 255, 0.12);
+  --bfw-dot: rgba(148, 163, 184, 0.42);
+  --bfw-donut-bg: rgba(234, 140, 85, 0.28);
+}
 
+.bfw-page :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
 
+.bfw-page :where(h1, h2, h3, h4, p, ul) {
+  margin: 0;
+}
 
+.bfw-page :where(h1, h2, h3, h4) {
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--bfw-ink);
+}
 
+.bfw-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
+.bfw-section {
+  padding: 92px 0;
+}
 
+.bfw-page h2 {
+  font-size: clamp(30px, 4.4vw, 52px);
+  margin-bottom: 16px;
+  max-width: 18ch;
+}
 
+.bfw-page h2 em,
+.bfw-page h1 em {
+  font-style: normal;
+  color: var(--bfw-g);
+}
 
+.bfw-lead {
+  color: var(--bfw-mut);
+  font-size: 18px;
+  max-width: 52ch;
+}
 
+.bfw-kk {
+  display: block;
+  font: 700 13px "Red Hat Text", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bfw-cu);
+  margin-bottom: 16px;
+}
 
+.bfw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 26px;
+  border-radius: 10px;
+  font: 700 16px "Red Hat Text", system-ui, sans-serif;
+  text-decoration: none;
+  background: var(--bfw-g);
+  color: #ffffff;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
 
+.bfw-btn::after {
+  content: "→";
+  color: #ffd9bd;
+  font-weight: 800;
+  transition: transform 0.2s;
+}
 
+.bfw-btn:hover {
+  background: #0a5642;
+}
+
+.dark .bfw-btn {
+  color: #052e22;
+}
+
+.dark .bfw-btn::after {
+  color: #052e22;
+}
+
+.dark .bfw-btn:hover {
+  background: #34d399;
+}
+
+.bfw-btn:hover::after {
+  transform: translateX(4px);
+}
+
+.bfw-tel {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--bfw-mut);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.bfw-tel:hover {
+  color: var(--bfw-cu);
+}
+
+/* Hero */
+.bfw-hero {
+  padding: 96px 0 56px;
+}
+
+.bfw-hero .bfw-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 940px) {
+  .bfw-hero {
+    padding: 96px 0 52px;
+  }
+  .bfw-hero .bfw-wrap {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+.bfw-crumb {
+  font-size: 13px;
+  color: var(--bfw-mut);
+  margin-bottom: 14px;
+}
+
+.bfw-crumb a {
+  color: var(--bfw-mut);
+  text-decoration: none;
+}
+
+.bfw-crumb a:hover {
+  color: var(--bfw-cu);
+}
+
+.bfw-page h1 {
+  font-size: clamp(32px, 4.3vw, 54px);
+  margin-bottom: 16px;
+}
+
+.bfw-facts {
+  display: flex;
+  gap: 10px 34px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--bfw-mut);
+}
+
+.bfw-facts b {
+  display: block;
+  font: 800 22px "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--bfw-ink);
+}
+
+.bfw-hv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 32px 0;
+}
+
+.bfw-arch {
+  position: relative;
+  width: min(390px, 100%);
+  border: 2px solid var(--bfw-g);
+  border-bottom: 0;
+  border-radius: 195px 195px 0 0;
+  padding: 76px 26px 20px;
+  background: linear-gradient(var(--bfw-arch-top), var(--bfw-card) 70%);
+  text-align: center;
+}
+
+.bfw-arch::before,
+.bfw-arch::after {
+  content: "";
+  position: absolute;
+  border: 1.5px solid var(--bfw-bl);
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+.bfw-arch::before {
+  inset: -16px -16px 0;
+  border-radius: 216px 216px 0 0;
+}
+
+.bfw-arch::after {
+  inset: -32px -32px 0;
+  border-radius: 232px 232px 0 0;
+  opacity: 0.55;
+}
+
+.bfw-lk {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  font: 600 13px "Red Hat Text", system-ui, sans-serif;
+  color: var(--bfw-g);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.bfw-lk svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bfw-arch h4 {
+  font-size: 22px;
+}
+
+.bfw-arch > small {
+  display: block;
+  color: var(--bfw-mut);
+  font-size: 13px;
+  margin: 2px 0 14px;
+}
+
+.bfw-rt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.bfw-rt th {
+  font: 600 12px "Red Hat Text", system-ui, sans-serif;
+  color: var(--bfw-mut);
+  text-align: right;
+  padding: 6px 0;
+  border-bottom: 1.5px solid var(--bfw-ink);
+}
+
+.bfw-rt th:first-child {
+  text-align: left;
+}
+
+.bfw-rt td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bfw-line);
+  text-align: right;
+  font: 800 19px "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--bfw-g);
+}
+
+.bfw-rt td:first-child {
+  text-align: left;
+  font: 500 15px "Red Hat Text", system-ui, sans-serif;
+  color: var(--bfw-ink);
+  letter-spacing: 0;
+}
+
+.bfw-rt td:last-child {
+  color: var(--bfw-cu);
+}
+
+.bfw-stp {
+  width: 100%;
+  max-width: 470px;
+}
+
+.bfw-stp i {
+  display: block;
+  height: 13px;
+  border: 1.5px solid var(--bfw-g);
+  border-top: 0;
+  background: var(--bfw-card);
+  margin: 0 auto;
+}
+
+.bfw-stp i:nth-child(1) {
+  width: 90%;
+}
+
+.bfw-stp i:nth-child(2) {
+  width: 95%;
+}
+
+.bfw-stp i:nth-child(3) {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .bfw-hv {
+    padding: 34px 22px 0;
+  }
+  .bfw-arch {
+    padding: 86px 18px 22px;
+  }
+  .bfw-rt {
+    font-size: 13.5px;
+  }
+  .bfw-rt td {
+    font-size: 17px;
+  }
+}
+
+/* Pillars */
+.bfw-pl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 44px;
+}
+
+@media (max-width: 820px) {
+  .bfw-pl {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bfw-pl div {
+  padding: 8px 34px 8px 28px;
+  border-left: 2px solid var(--bfw-line);
+}
+
+@media (max-width: 820px) {
+  .bfw-pl div {
+    padding: 24px 0 24px 24px;
+    border-left: 2px solid var(--bfw-bl);
+  }
+}
+
+.bfw-pl b {
+  display: block;
+  font: 800 52px "Red Hat Display", system-ui, sans-serif;
+  color: var(--bfw-cu);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.bfw-pl h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.bfw-pl p {
+  color: var(--bfw-mut);
+  font-size: 16px;
+}
+
+/* Calculators */
+.bfw-cg {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 70px;
+  margin-top: 36px;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .bfw-cg {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+
+.bfw-tb {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1.5px solid var(--bfw-line);
+  margin-bottom: 26px;
+}
+
+.bfw-tb button {
+  font: 700 17px "Red Hat Display", system-ui, sans-serif;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--bfw-mut);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px;
+}
+
+.bfw-tb button[aria-pressed="true"] {
+  color: var(--bfw-ink);
+  border-color: var(--bfw-cu);
+}
+
+.bfw-sl {
+  margin-bottom: 26px;
+}
+
+.bfw-sl label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 15.5px;
+  margin-bottom: 10px;
+  color: var(--bfw-ink);
+}
+
+.bfw-sl label b {
+  font: 800 19px "Red Hat Display", system-ui, sans-serif;
+  color: var(--bfw-g);
+}
+
+.bfw-sl input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--bfw-g) var(--p, 30%), var(--bfw-track) var(--p, 30%));
+  outline: 0;
+}
+
+.bfw-sl input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 5px solid var(--bfw-g);
+  cursor: pointer;
+}
+
+.bfw-sl input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 5px solid var(--bfw-g);
+  cursor: pointer;
+}
+
+.bfw-sl small {
+  display: flex;
+  justify-content: space-between;
+  color: var(--bfw-mut);
+  font-size: 12.5px;
+  margin-top: 6px;
+}
+
+.bfw-dn {
+  text-align: center;
+}
+
+.bfw-dn svg {
+  width: min(300px, 80%);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.bfw-dn circle {
+  fill: none;
+  stroke-width: 22;
+}
+
+.bfw-dc {
+  margin-top: -190px;
+  position: relative;
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .bfw-dc {
+    margin-top: -150px;
+    height: 150px;
+  }
+}
+
+.bfw-dc small {
+  color: var(--bfw-mut);
+  font-size: 14px;
+}
+
+.bfw-dc b {
+  font: 800 clamp(28px, 5vw, 40px) "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--bfw-ink);
+}
+
+.bfw-lg {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-size: 15px;
+}
+
+.bfw-lg span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bfw-mut);
+}
+
+.bfw-lg span b {
+  color: var(--bfw-ink);
+  font-weight: 700;
+  display: block;
+}
+
+.bfw-lg i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.bfw-ex {
+  font-size: 12.5px;
+  color: var(--bfw-mut);
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* Ledger */
+.bfw-ld {
+  margin-top: 36px;
+  border-top: 4px double var(--bfw-ink);
+}
+
+.bfw-lr {
+  display: grid;
+  grid-template-columns: 70px 1fr 1.25fr;
+  gap: 10px 30px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--bfw-line);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .bfw-lr {
+    grid-template-columns: 44px 1fr;
+    gap: 6px 14px;
+  }
+  .bfw-lr p {
+    grid-column: 2;
+  }
+}
+
+.bfw-lr .bfw-n {
+  font: 800 30px "Red Hat Display", system-ui, sans-serif;
+  color: var(--bfw-cu);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.bfw-lr h3 {
+  font-size: clamp(21px, 2.4vw, 27px);
+}
+
+.bfw-lr small {
+  display: block;
+  font: 700 12px "Red Hat Text", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bfw-g);
+  margin-bottom: 6px;
+}
+
+.bfw-lr p {
+  color: var(--bfw-mut);
+  font-size: 16.5px;
+}
+
+.bfw-lh {
+  display: grid;
+  grid-template-columns: 70px 1fr 1.25fr;
+  gap: 30px;
+  padding: 10px 0;
+  border-bottom: 1.5px solid var(--bfw-ink);
+  font: 700 12px "Red Hat Text", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bfw-mut);
+}
+
+@media (max-width: 760px) {
+  .bfw-lh {
+    display: none;
+  }
+}
+
+/* Staff demo */
+.bfw-sd {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 34px;
+  margin-top: 40px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .bfw-sd {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .bfw-sd .bfw-ar {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
+
+.bfw-sd .bfw-ar {
+  align-self: center;
+  font: 800 34px "Red Hat Display", system-ui, sans-serif;
+  color: var(--bfw-cu);
+}
+
+.bfw-pn {
+  border-top: 4px solid var(--bfw-g);
+  padding-top: 16px;
+}
+
+.bfw-pn.bfw-pb {
+  border-color: var(--bfw-cu);
+}
+
+.bfw-pn h4 {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.bfw-pn > small {
+  color: var(--bfw-mut);
+  font-size: 13.5px;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.bfw-pn label {
+  display: block;
+  font-weight: 600;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  color: var(--bfw-ink);
+}
+
+.bfw-pn select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--bfw-ink);
+  border-radius: 8px;
+  font: 500 16px "Red Hat Text", system-ui, sans-serif;
+  background: var(--bfw-card);
+  color: var(--bfw-ink);
+  margin-bottom: 18px;
+}
+
+.bfw-st {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.bfw-st b {
+  font: 800 40px "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  min-width: 130px;
+  text-align: center;
+  color: var(--bfw-ink);
+}
+
+.bfw-st button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--bfw-g);
+  background: var(--bfw-card);
+  color: var(--bfw-g);
+  font: 700 24px "Red Hat Text", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.bfw-st button:hover {
+  background: var(--bfw-gl);
+}
+
+.bfw-pn .bfw-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.bfw-bd table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bfw-bd td,
+.bfw-bd th {
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--bfw-line);
+  text-align: right;
+}
+
+.bfw-bd th {
+  font: 600 12px "Red Hat Text", system-ui, sans-serif;
+  color: var(--bfw-mut);
+  border-bottom: 1.5px solid var(--bfw-ink);
+}
+
+.bfw-bd td:first-child,
+.bfw-bd th:first-child {
+  text-align: left;
+  color: var(--bfw-ink);
+}
+
+.bfw-bd td:last-child {
+  font: 800 21px "Red Hat Display", system-ui, sans-serif;
+  color: var(--bfw-g);
+  letter-spacing: -0.02em;
+}
+
+.bfw-bd tr.bfw-fl td {
+  animation: bfw-fl 1.6s;
+}
+
+@keyframes bfw-fl {
+  0%,
+  60% {
+    background: var(--bfw-cul);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.bfw-bd .bfw-up {
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--bfw-cu);
+  font-size: 14px;
+}
+
+/* Index */
+.bfw-ix {
+  margin-top: 34px;
+  max-width: 880px;
+}
+
+.bfw-ix p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--bfw-ink);
+}
+
+.bfw-ix p i {
+  flex: 1;
+  border-bottom: 2px dotted var(--bfw-dot);
+  min-width: 20px;
+  transform: translateY(-4px);
+}
+
+.bfw-ix p b {
+  color: var(--bfw-g);
+  font-weight: 800;
+}
+
+/* Days */
+.bfw-dy {
+  margin-top: 34px;
+  border-top: 4px double var(--bfw-ink);
+}
+
+.bfw-dr {
+  display: grid;
+  grid-template-columns: 110px 1fr 220px;
+  gap: 10px 34px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--bfw-line);
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .bfw-dr {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.bfw-dr b {
+  font: 800 22px "Red Hat Display", system-ui, sans-serif;
+  color: var(--bfw-cu);
+  letter-spacing: -0.03em;
+}
+
+.bfw-dr h3 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.bfw-dr p {
+  color: var(--bfw-mut);
+  font-size: 15.5px;
+}
+
+.bfw-dr .bfw-pbar {
+  height: 10px;
+  background: var(--bfw-pb);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bfw-dr .bfw-pbar i {
+  display: block;
+  height: 100%;
+  background: var(--bfw-g);
+  border-radius: 10px;
+}
+
+.bfw-dr .bfw-pbar + small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--bfw-mut);
+  font-weight: 600;
+}
+
+/* Door CTA */
+.bfw-door {
+  position: relative;
+  width: min(780px, 100%);
+  margin: 0 auto;
+  background: #0d6b53;
+  color: #ffffff;
+  border-radius: 390px 390px 0 0;
+  padding: 150px 8% 70px;
+  text-align: center;
+}
+
+.bfw-door::before {
+  content: "";
+  position: absolute;
+  inset: -14px -14px 0;
+  border: 2px solid var(--bfw-bl);
+  border-bottom: 0;
+  border-radius: 404px 404px 0 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .bfw-door {
+    padding: 110px 7% 50px;
+    border-radius: 240px 240px 0 0;
+  }
+  .bfw-door::before {
+    border-radius: 254px 254px 0 0;
+  }
+}
+
+.bfw-door h2 {
+  color: #ffffff;
+  margin: 0 auto 14px;
+  max-width: 16ch;
+}
+
+.bfw-door h2 em {
+  color: #ffc9a3;
+}
+
+.bfw-door p {
+  color: #cfe8de;
+  max-width: 40ch;
+  margin: 0 auto 26px;
+}
+
+.bfw-door .bfw-btn {
+  background: #ffffff;
+  color: #0d6b53;
+}
+
+.bfw-door .bfw-btn::after {
+  color: #c2703d;
+}
+
+.bfw-door .bfw-btn:hover {
+  background: #fbeee4;
+}
+
+.bfw-door .bfw-tel {
+  color: #cfe8de;
+  margin-top: 14px;
+}
+
+.bfw-door .bfw-tel:hover {
+  color: #ffffff;
+}
+
+.bfw-base {
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--bfw-ink) 0 2px, transparent 2px 10px);
+  opacity: 0.15;
+  margin: 0 auto;
+  width: min(860px, 100%);
+}
+
+/* FAQ & Related */
+.bfw-fq {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 60px;
+}
+
+@media (max-width: 860px) {
+  .bfw-fq {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.bfw-page details {
+  border-bottom: 1.5px solid var(--bfw-line);
+  padding: 22px 0;
+}
+
+.bfw-page details:first-of-type {
+  border-top: 1.5px solid var(--bfw-line);
+}
+
+.bfw-page summary {
+  cursor: pointer;
+  font: 700 19px "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--bfw-ink);
+}
+
+.bfw-page summary::-webkit-details-marker {
+  display: none;
+}
+
+.bfw-page summary::after {
+  content: "+";
+  color: var(--bfw-cu);
+  font: 500 28px "Red Hat Text", system-ui, sans-serif;
+  line-height: 1;
+  flex: none;
+}
+
+.bfw-page details[open] summary::after {
+  content: "–";
+}
+
+.bfw-page details p {
+  color: var(--bfw-mut);
+  margin-top: 12px;
+  max-width: 60ch;
+}
+
+.bfw-rel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 44px;
+  margin-top: 50px;
+}
+
+@media (max-width: 700px) {
+  .bfw-rel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bfw-rel a {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1.5px solid var(--bfw-line);
+  text-decoration: none;
+  color: var(--bfw-ink);
+  font: 800 19px "Red Hat Display", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.bfw-rel a small {
+  display: block;
+  font: 400 14.5px "Red Hat Text", system-ui, sans-serif;
+  color: var(--bfw-mut);
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+
+.bfw-rel a:hover {
+  color: var(--bfw-g);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bfw-page *,
+  .bfw-page *::before,
+  .bfw-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

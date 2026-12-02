@@ -607,7 +607,6 @@ export const AiAgentDevelopmentLanding: React.FC<AiAgentDevelopmentLandingProps>
           <div className="aa-wrap aa-fq">
             <div>
               <h2>Questions we hear</h2>
-              <p className="aa-lead">Still unsure? Call +91 9322208664.</p>
             </div>
             <div>
               {FAQS.map((faq) => (

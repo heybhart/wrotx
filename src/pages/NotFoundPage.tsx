@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
 import { PageHead } from '../components/PageHead';
 import { NOT_FOUND_META } from '../config/seo';
-import { getWhatsappUrl } from '../config/site';
 
 export const NotFoundPage: React.FC = () => {
   return (
@@ -28,15 +27,13 @@ export const NotFoundPage: React.FC = () => {
               <ArrowLeft size={16} strokeWidth={2} />
               <span>Back to homepage</span>
             </Link>
-            <a
-              href={getWhatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 bg-[#00fe66] text-[#00280b] font-mono text-xs sm:text-sm uppercase font-bold px-5 py-3 rounded shadow-[3px_3px_0px_#00280b] hover:translate-y-[-2px] transition-all"
             >
               <MessageCircle size={16} strokeWidth={2} />
-              <span>Chat on WhatsApp</span>
-            </a>
+              <span>Let&apos;s Talk</span>
+            </Link>
           </div>
         </div>
       </section>

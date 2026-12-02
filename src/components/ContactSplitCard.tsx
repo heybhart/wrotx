@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -41,8 +41,12 @@ const persistTimestamps = (next: SubmissionTimestamps) => {
 };
 
 export const ContactSplitCard: React.FC = () => {
-  const [mode, setMode] = useState<PanelMode>('contact');
-  const [visibleLayer, setVisibleLayer] = useState<PanelMode | null>('contact');
+  const location = useLocation();
+  const initialParams = new URLSearchParams(location.search);
+  const initialMode: PanelMode =
+    initialParams.get('mode') === 'preview' ? 'preview' : 'contact';
+  const [mode, setMode] = useState<PanelMode>(initialMode);
+  const [visibleLayer, setVisibleLayer] = useState<PanelMode | null>(initialMode);
   const isAnimatingRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
@@ -53,11 +57,44 @@ export const ContactSplitCard: React.FC = () => {
   const [contactBrief, setContactBrief] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Free preview form state
-  const [previewBusiness, setPreviewBusiness] = useState('');
-  const [previewIndustry, setPreviewIndustry] = useState('');
+  // Free preview form state (pre-populated from query params if coming from a landing page CTA)
+  const [previewBusiness, setPreviewBusiness] = useState(
+    () => initialParams.get('business') || ''
+  );
+  const [previewIndustry, setPreviewIndustry] = useState(
+    () => initialParams.get('industry') || ''
+  );
   const [previewPhone, setPreviewPhone] = useState('');
   const [previewDesc, setPreviewDesc] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const queryMode = params.get('mode');
+    if (queryMode === 'preview' || queryMode === 'contact') {
+      setMode(queryMode);
+      setVisibleLayer(queryMode);
+    }
+    if (params.has('business')) {
+      setPreviewBusiness(params.get('business') || '');
+    } else if (queryMode === 'preview') {
+      setPreviewBusiness('');
+    }
+    if (params.has('industry')) {
+      setPreviewIndustry(params.get('industry') || '');
+    }
+
+    // Ensure deep links to ?mode=preview land directly on the Free Preview card below the navbar
+    if (queryMode === 'preview') {
+      const scrollTimer = window.setTimeout(() => {
+        const stage = document.getElementById('contact-split-stage');
+        if (stage) {
+          const top = stage.getBoundingClientRect().top + window.pageYOffset - 90;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 60);
+      return () => window.clearTimeout(scrollTimer);
+    }
+  }, [location.search]);
 
   // One submission per mode per user for 24 hours
   const [submittedAt, setSubmittedAt] = useState<SubmissionTimestamps>({
@@ -284,7 +321,10 @@ export const ContactSplitCard: React.FC = () => {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[300px] rounded-full bg-sky-400/15 dark:bg-[#D9480F]/10 blur-3xl pointer-events-none"
       />
 
-      <div className="w-full max-w-[1180px] mx-auto flex flex-col items-center relative z-10">
+      <div
+        id="contact-split-stage"
+        className="w-full max-w-[1180px] mx-auto flex flex-col items-center relative z-10"
+      >
         {/* Top Toggle Switch Pills */}
         <div className="inline-flex items-center p-1.5 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-md shadow-xs mb-6 gap-1.5 transition-all duration-300">
           <button

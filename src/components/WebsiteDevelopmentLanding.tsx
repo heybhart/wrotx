@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { AvailableTemplates } from './AvailableTemplates';
 import { PageHead } from './PageHead';
 import { getServicePageMeta } from '../config/seo';
-import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
 import type { ServicePageData } from '../data/servicePagesData';
 
 interface WebsiteDevelopmentLandingProps {
@@ -93,9 +92,6 @@ const PREVIEW_CATEGORIES = [
 
 export const WebsiteDevelopmentLanding: React.FC<WebsiteDevelopmentLandingProps> = ({ page }) => {
   const meta = getServicePageMeta(page);
-  const heroWhatsappUrl = getWhatsappUrl(
-    `Hi ${SITE_CONFIG.brandName}, I want to build a business website in Mumbai. Please share details.`
-  );
 
   // "Built for businesses like yours" tab switcher
   const [activeWhoTab, setActiveWhoTab] = useState(0);
@@ -105,11 +101,13 @@ export const WebsiteDevelopmentLanding: React.FC<WebsiteDevelopmentLandingProps>
   const [businessName, setBusinessName] = useState('');
 
   const trimmedName = businessName.trim();
-  const previewWhatsappUrl = getWhatsappUrl(
-    `Hi WrotX, I run a ${PREVIEW_CATEGORIES[previewTypeIdx].phrase}${
-      trimmedName ? ` called ${trimmedName}` : ''
-    }. Please send me a free website preview.`
-  );
+  const previewParams = new URLSearchParams({ mode: 'preview' });
+  if (trimmedName) previewParams.set('business', trimmedName);
+  const selectedCategory = PREVIEW_CATEGORIES[previewTypeIdx].label;
+  if (selectedCategory !== 'Something else') {
+    previewParams.set('industry', selectedCategory);
+  }
+  const previewFormUrl = `/contact?${previewParams.toString()}#contact-split-stage`;
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -139,14 +137,9 @@ export const WebsiteDevelopmentLanding: React.FC<WebsiteDevelopmentLandingProps>
                 and message you on WhatsApp.
               </p>
               <div className="wm-cta">
-                <a
-                  className="wm-btn wm-w"
-                  href={heroWhatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Chat on WhatsApp
-                </a>
+                <Link className="wm-btn wm-w" to="/contact">
+                  Let&apos;s Talk
+                </Link>
                 <a
                   className="wm-btn wm-s"
                   href="#templates"
@@ -501,14 +494,9 @@ export const WebsiteDevelopmentLanding: React.FC<WebsiteDevelopmentLandingProps>
                 placeholder="e.g. Mehta & Co."
                 aria-label="Business name"
               />
-              <a
-                className="wm-btn wm-w"
-                href={previewWhatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get my free preview on WhatsApp
-              </a>
+              <Link className="wm-btn wm-w" to={previewFormUrl}>
+                Get my free preview
+              </Link>
               <p>Free. No payment needed to see your preview.</p>
             </div>
           </div>

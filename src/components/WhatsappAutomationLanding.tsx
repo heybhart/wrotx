@@ -766,7 +766,6 @@ export const WhatsappAutomationLanding: React.FC<WhatsappAutomationLandingProps>
           <div className="wa-wrap wa-fq">
             <div>
               <h2>Questions we hear</h2>
-              <p className="wa-lead">Still unsure? Call +91 9322208664.</p>
             </div>
             <div>
               {FAQS.map((faq) => (

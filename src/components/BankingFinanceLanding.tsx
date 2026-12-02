@@ -1,843 +1,704 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ShieldCheck,
-  Code2,
-  Headphones,
-  Landmark,
-  Building2,
-  TrendingUp,
-  Receipt,
-  CheckCircle2,
-  Calculator,
-  ChevronDown,
-  MessageCircle,
-  Calendar,
-  ArrowUpRight,
-  Shield,
-  Monitor,
-} from 'lucide-react';
-import { Breadcrumb } from './Breadcrumb';
 import { PageHead } from './PageHead';
 import { getServicePageMeta } from '../config/seo';
-import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
-import { usePreviewModal } from '../context/PreviewModalContext';
+import { SITE_CONFIG } from '../config/site';
 import type { ServicePageData } from '../data/servicePagesData';
 
 interface BankingFinanceLandingProps {
   page: ServicePageData;
 }
 
-function formatINR(val: number): string {
-  return '₹' + Math.round(val).toLocaleString('en-IN');
+type CalcMode = 0 | 1;
+
+interface CalcConfig {
+  label: string;
+  l1: string;
+  s1: [number, number, number, number];
+  s2: [number, number, number, number];
+  s3: [number, number, number, number];
+  rl: string;
+  p1: string;
+  p2: string;
 }
 
+const CALC_CONFIGS: [CalcConfig, CalcConfig] = [
+  {
+    label: 'Loan EMI',
+    l1: 'Loan amount',
+    s1: [100000, 10000000, 50000, 2500000],
+    s2: [5, 18, 0.05, 8.75],
+    s3: [1, 30, 1, 20],
+    rl: 'Monthly EMI',
+    p1: 'Principal amount',
+    p2: 'Total interest',
+  },
+  {
+    label: 'Fixed Deposit',
+    l1: 'Deposit amount',
+    s1: [10000, 10000000, 10000, 500000],
+    s2: [3, 10, 0.05, 7.25],
+    s3: [1, 10, 1, 3],
+    rl: 'Maturity amount',
+    p1: 'Amount deposited',
+    p2: 'Interest earned',
+  },
+];
+
+const HERO_SAMPLE_RATES = [
+  { period: '1 year', regular: '7.00%', senior: '7.50%' },
+  { period: '2 years', regular: '7.25%', senior: '7.75%' },
+  { period: '3 years', regular: '7.40%', senior: '7.90%' },
+  { period: '5 years', regular: '7.50%', senior: '8.00%' },
+];
+
+const RATE_PERIODS = ['1 year', '2 years', '3 years', '5 years'];
+
+const PILLARS = [
+  {
+    num: 'I',
+    title: 'Safe by default',
+    desc: 'No risky add-ons and no third-party ad trackers. Every page uses a secure connection, with strict safety settings built in.',
+  },
+  {
+    num: 'II',
+    title: 'You own everything',
+    desc: 'All website files, designs and your domain are handed to your bank’s IT or compliance team. No vendor lock-in and no recurring platform fees.',
+  },
+  {
+    num: 'III',
+    title: '60 days of free support',
+    desc: 'Help with rate updates, circular uploads and staff training after your website goes live.',
+  },
+];
+
+const SEGMENTS = [
+  {
+    num: '01',
+    tag: 'Banking',
+    title: 'Co-operative banks & credit societies',
+    desc: 'A digital branch with daily deposit rate charts, loan scheme details, annual report downloads and tender notices. Includes a branch and ATM finder, and sections ready for your required disclosures.',
+  },
+  {
+    num: '02',
+    tag: 'Lending',
+    title: 'NBFCs & loan agents (DSAs)',
+    desc: 'Loan enquiry pages for home loans, business loans and loan against property, with an instant EMI calculator and a short form that pre-checks each applicant.',
+  },
+  {
+    num: '03',
+    tag: 'Wealth',
+    title: 'Wealth managers & investment advisors',
+    desc: 'Authoritative pages for mutual fund advice, portfolio management and retirement planning, with SIP and lump-sum calculators and your required disclaimers.',
+  },
+  {
+    num: '04',
+    tag: 'Advisory',
+    title: 'Chartered accountants & tax consultants',
+    desc: 'Professional websites with GST and tax calculators, clear service guides, a consultation calendar and a safe way for clients to send documents.',
+  },
+];
+
+const PACKAGE_ITEMS = [
+  'Loan EMI, SIP and fixed deposit calculators',
+  'Mobile-friendly rate charts for FD, RD, gold loans and home loans',
+  'Branch and ATM finder with map directions and branch phone numbers',
+  'Sections for your citizen charter, KYC guidelines and audited annual reports',
+  'Secure connection on every page and no third-party trackers',
+  'Easy staff screen or sheet to update rates and notices',
+  'All website files handed over, plus 60 days of free support',
+];
+
+const WEEK_TIMELINE = [
+  {
+    day: 'Day 1–2',
+    title: 'Plan your schemes and disclosures',
+    desc: 'We map your deposit schemes, loan products, required disclosures and branch list into a clear website structure.',
+    pct: '25%',
+    label: '25% complete',
+  },
+  {
+    day: 'Day 3–4',
+    title: 'Test the calculators and rate tables',
+    desc: 'Your management tries the calculators, rate tables and enquiry forms on mobile and desktop before launch.',
+    pct: '50%',
+    label: '50% complete',
+  },
+  {
+    day: 'Day 5–6',
+    title: 'Safety checks and private forms',
+    desc: 'We set up the secure connection and safety settings, and make sure customer enquiries go privately to the right person.',
+    pct: '75%',
+    label: '75% complete',
+  },
+  {
+    day: 'Day 7',
+    title: 'Launch and staff training',
+    desc: 'Your website goes live. We train your staff on rate updates, hand over all files, and support you free for 60 days.',
+    pct: '100%',
+    label: 'Live',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'How much does a bank or finance website cost in Mumbai?',
+    a: 'Banking and finance websites start from ₹6,999. The final price depends on the number of pages and modules such as calculators and rate charts, and you get a clear quote before we start.',
+    defaultOpen: true,
+  },
+  {
+    q: 'Can our staff update FD and loan interest rates without a developer?',
+    a: 'Yes. We set up a simple staff screen or a sheet your branch officers can use to update daily FD, RD and loan rates, notices and circulars in seconds, with no coding.',
+  },
+  {
+    q: 'Do we get full ownership of the website for our bank’s IT team?',
+    a: 'Yes. We hand over all website files, designs and your domain to your IT or compliance team. There is no vendor lock-in and no recurring platform fee.',
+  },
+  {
+    q: 'Are the calculators and forms compliant with RBI and SEBI guidelines?',
+    a: 'We build the disclosure sections, disclaimers and notices that your compliance team provides, and your team approves the final wording before launch. Compliance rules differ by institution, so your own compliance officer should always review the content.',
+  },
+  {
+    q: 'How fast can you launch a co-operative bank website?',
+    a: 'Most finance websites go live in 1 week, with staff training and 60 days of free support after launch.',
+  },
+];
+
+const RELATED_SERVICES = [
+  {
+    to: '/banking-fintech-solutions',
+    title: 'Banking & FinTech Solutions',
+    desc: 'Loan tracking and client software for finance teams',
+  },
+  {
+    to: '/website-development-mumbai',
+    title: 'Website Development Mumbai',
+    desc: 'Fast business websites from first call to launch',
+  },
+  {
+    to: '/whatsapp-automation',
+    title: 'WhatsApp Automation',
+    desc: 'Collect documents and send reminders automatically',
+  },
+  {
+    to: '/portfolio',
+    title: 'Portfolio & Live Demos',
+    desc: 'Websites, AI agents and custom software',
+  },
+];
+
+const formatInr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+
 export const BankingFinanceLanding: React.FC<BankingFinanceLandingProps> = ({ page }) => {
-  const { openPreviewModal } = usePreviewModal();
   const meta = getServicePageMeta(page);
-  const whatsappUrl = getWhatsappUrl(
-    `Hi ${SITE_CONFIG.brandName}! I am interested in Banking & Finance Website Development. Please share a quote and demo preview.`
-  );
 
-  // Calculator state
-  const [calcMode, setCalcMode] = useState<'emi' | 'fd'>('emi');
-  const [calcAmount, setCalcAmount] = useState<number>(2500000);
-  const [calcRate, setCalcRate] = useState<number>(8.75);
-  const [calcTenure, setCalcTenure] = useState<number>(20);
+  // Loan EMI / Fixed Deposit Calculator state
+  const [calcMode, setCalcMode] = useState<CalcMode>(0);
+  const [amount, setAmount] = useState(CALC_CONFIGS[0].s1[3]);
+  const [rate, setRate] = useState(CALC_CONFIGS[0].s2[3]);
+  const [years, setYears] = useState(CALC_CONFIGS[0].s3[3]);
 
-  // FAQ Accordion state
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    card.style.setProperty('--mx', `${x}%`);
-    card.style.setProperty('--my', `${y}%`);
+  const handleModeChange = (nextMode: CalcMode) => {
+    const cfg = CALC_CONFIGS[nextMode];
+    setCalcMode(nextMode);
+    setAmount(cfg.s1[3]);
+    setRate(cfg.s2[3]);
+    setYears(cfg.s3[3]);
   };
 
-  // Calculations
-  let primaryOutputLabel = 'Monthly EMI';
-  let primaryOutputValue = '₹0';
-  let sub1Label = 'Principal Amount';
-  let sub1Value = formatINR(calcAmount);
-  let sub2Label = 'Total Interest';
-  let sub2Value = '₹0';
-  let principalPct = 50;
-  let interestPct = 50;
+  const cfg = CALC_CONFIGS[calcMode];
+  const pPct = ((amount - cfg.s1[0]) / (cfg.s1[1] - cfg.s1[0])) * 100;
+  const rPct = ((rate - cfg.s2[0]) / (cfg.s2[1] - cfg.s2[0])) * 100;
+  const yPct = ((years - cfg.s3[0]) / (cfg.s3[1] - cfg.s3[0])) * 100;
 
-  if (calcMode === 'emi') {
-    const monthlyRate = calcRate / 12 / 100;
-    const months = calcTenure * 12;
+  let mainVal = 0;
+  let interestVal = 0;
+  if (calcMode === 0) {
+    const monthlyRate = rate / 1200;
+    const months = years * 12;
     const emi =
-      (calcAmount * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+      (amount * monthlyRate * Math.pow(1 + monthlyRate, months)) /
       (Math.pow(1 + monthlyRate, months) - 1);
-    const totalPayment = emi * months;
-    const totalInterest = Math.max(0, totalPayment - calcAmount);
-
-    primaryOutputLabel = 'Monthly EMI';
-    primaryOutputValue = formatINR(emi);
-    sub1Label = 'Principal Amount';
-    sub1Value = formatINR(calcAmount);
-    sub2Label = 'Total Interest';
-    sub2Value = formatINR(totalInterest);
-
-    principalPct = Math.round((calcAmount / totalPayment) * 100);
-    interestPct = 100 - principalPct;
+    mainVal = emi;
+    interestVal = emi * months - amount;
   } else {
-    // Quarterly compounding Fixed Deposit
-    const n = 4;
-    const maturity = calcAmount * Math.pow(1 + calcRate / 100 / n, n * calcTenure);
-    const interestEarned = Math.max(0, maturity - calcAmount);
-
-    primaryOutputLabel = 'Maturity Value';
-    primaryOutputValue = formatINR(maturity);
-    sub1Label = 'Deposit Amount';
-    sub1Value = formatINR(calcAmount);
-    sub2Label = 'Interest Earned';
-    sub2Value = formatINR(interestEarned);
-
-    principalPct = Math.round((calcAmount / maturity) * 100);
-    interestPct = 100 - principalPct;
+    const maturity = amount * Math.pow(1 + rate / 400, 4 * years);
+    mainVal = maturity;
+    interestVal = maturity - amount;
   }
 
-  const FAQS = [
-    {
-      q: 'Can our staff update FD & loan interest rates without a developer?',
-      a: 'Yes. We integrate a secure, easy-to-use staff portal or structured sheet workflow so your branch officers can update daily FD, RD, and loan interest rates, tender notices, and circulars in seconds without touching code.',
-    },
-    {
-      q: 'Do we get 100% source code ownership for our bank IT team?',
-      a: "Absolutely. Upon launch, WrotX hands over 100% of the clean, documented source code and repository access to your institution's IT or compliance team with zero vendor lock-in.",
-    },
-    {
-      q: 'Are the calculators and forms compliant with RBI/SEBI guidelines?',
-      a: 'Yes. Our layouts include dedicated statutory disclosure sections for Citizen Charters, KYC/AML notices, SEBI/RBI disclaimers, and audited financial reports, alongside strict HTTPS and CSP security headers.',
-    },
-    {
-      q: 'How fast can you launch a co-operative bank website?',
-      a: 'Our typical timeline is 1 week from content and scheme sign-off. You receive an interactive preview by Day 3-4, followed by security hardening and live deployment on Day 7.',
-    },
-  ];
+  const share = amount + interestVal > 0 ? amount / (amount + interestVal) : 1;
+
+  // Interactive Staff Rate Publisher state
+  const [publishedRates, setPublishedRates] = useState([7.0, 7.25, 7.4, 7.5]);
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [draftRate, setDraftRate] = useState(7.0);
+  const [flashRow, setFlashRow] = useState<number | null>(null);
+  const [flashSeq, setFlashSeq] = useState(0);
+  const [statusMsg, setStatusMsg] = useState('Showing today’s rates');
+
+  const handleSelectPeriod = (idx: number) => {
+    setSelectedIdx(idx);
+    setDraftRate(publishedRates[idx]);
+  };
+
+  const adjustRate = (delta: number) => {
+    setDraftRate((prev) => Math.min(12, Math.max(3, Math.round((prev + delta) * 100) / 100)));
+  };
+
+  const handlePublishRate = () => {
+    setPublishedRates((prev) => prev.map((r, i) => (i === selectedIdx ? draftRate : r)));
+    setFlashRow(selectedIdx);
+    setFlashSeq((s) => s + 1);
+    setStatusMsg('✓ Updated just now');
+  };
 
   return (
     <>
       <PageHead meta={meta} />
-
-      <article className="pt-28 sm:pt-36 pb-20 relative overflow-hidden">
-        {/* Subtle blurred ambient depth spots behind cards for liquid glass refraction */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute top-[8%] -left-[4%] w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-[#1be66f]/22 to-transparent blur-[85px] transform-gpu" />
-          <div className="absolute top-[28%] right-[2%] w-[420px] h-[420px] rounded-full bg-gradient-to-bl from-[#ffe600]/18 to-transparent blur-[85px] transform-gpu" />
-          <div className="absolute top-[52%] left-[4%] w-[400px] h-[400px] rounded-full bg-gradient-to-tr from-[#00fe66]/15 to-transparent blur-[85px] transform-gpu" />
-          <div className="absolute top-[75%] right-[8%] w-[440px] h-[440px] rounded-full bg-gradient-to-r from-[#ffaa6e]/18 to-transparent blur-[85px] transform-gpu" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16 sm:space-y-24 relative z-10">
-          {/* =========================================================
-              1. HERO SECTION (Split-Screen Institutional Layout)
-             ========================================================= */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Institutional Copy & Metrics */}
-            <div className="lg:col-span-6 flex flex-col gap-6">
-              <Breadcrumb
-                items={[
-                  { label: 'Home', to: '/' },
-                  { label: 'Services', to: '/website-development-mumbai' },
-                  { label: 'Banking & Finance' },
-                ]}
-              />
-
-              <div className="space-y-3">
-                <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
-                  Banking, NBFC &amp; Finance Website Development in Mumbai
-                </h1>
-                <p className="font-sans text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                  Secure, compliant, and trustworthy websites for co-operative banks, credit societies,
-                  NBFCs, and financial consultancies, starting from ₹6,999, delivered in 1 week.
-                </p>
-              </div>
-
-              {/* Key Strip */}
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 rounded-none"
-              >
-                <div className="flex flex-col">
-                  <span className="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400 font-medium">
-                    Industry Focus
-                  </span>
-                  <span className="font-display text-sm sm:text-base text-slate-900 dark:text-white font-bold mt-0.5 leading-snug">
-                    Banking &amp; Finance
-                  </span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400 font-medium">
-                    Our Approach
-                  </span>
-                  <span className="font-display text-sm sm:text-base text-slate-900 dark:text-white font-bold mt-0.5 leading-snug">
-                    Built Around Your Needs
-                  </span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400 font-medium">
-                    What We Deliver
-                  </span>
-                  <span className="font-display text-sm sm:text-base text-slate-900 dark:text-white font-bold mt-0.5 leading-snug">
-                    Modern Digital Presence
-                  </span>
-                </div>
-              </div>
-
-              {/* Primary CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[46px] bg-[#00fe66] text-[#00280b] font-mono text-xs sm:text-sm uppercase font-bold px-6 py-3 rounded-none shadow-[3px_3px_0px_#00280b] hover:translate-y-[-1px] transition-all"
-                >
-                  <MessageCircle size={17} strokeWidth={2.2} />
-                  <span>WhatsApp Us</span>
-                  <ArrowUpRight size={15} strokeWidth={2.2} />
-                </a>
-
-                <Link
-                  to="/website-development-mumbai#available-templates"
-                  className="inline-flex items-center gap-2 min-h-[46px] bg-[#ffe600] text-[#131b2e] font-mono text-xs sm:text-sm uppercase font-bold px-6 py-3 rounded-none shadow-[3px_3px_0px_#131b2e] hover:translate-y-[-1px] transition-all"
-                >
-                  <Monitor size={17} strokeWidth={2.2} />
-                  <span>View Templates</span>
+      <article className="bfw-page">
+        <header className="bfw-hero">
+          <div className="bfw-wrap">
+            <div>
+              <p className="bfw-crumb">
+                <Link to="/">Home</Link> &rsaquo;{' '}
+                <Link to="/website-development-mumbai">Services</Link> &rsaquo; Banking &amp; Finance
+              </p>
+              <span className="bfw-kk">Banking &amp; finance websites</span>
+              <h1>
+                Banking, NBFC &amp; Finance Website Development in <em>Mumbai</em>
+              </h1>
+              <p className="bfw-lead">
+                Safe, trustworthy websites for co-operative banks, credit societies, NBFCs and
+                financial advisors. Loan calculators, rate charts and disclosure pages, live in 1
+                week.
+              </p>
+              <p style={{ marginTop: 30 }}>
+                <Link className="bfw-btn" to="/contact?mode=preview">
+                  Get free preview
                 </Link>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive Loan EMI & Fixed Deposit Calculator Widget */}
-            <div className="lg:col-span-6 w-full">
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 sm:p-7 rounded-none space-y-6"
-              >
-                {/* Widget Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-white/10">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shadow-sm">
-                      <Calculator size={20} strokeWidth={2.2} />
-                    </div>
-                    <div>
-                      <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
-                        Interactive Rate &amp; EMI Preview
-                      </h2>
-                      <p className="font-sans text-xs text-slate-500 dark:text-slate-400">
-                        Live module built for banking &amp; NBFC portals
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-semibold">
-                    <Shield size={13} className="text-emerald-600 dark:text-emerald-400" />
-                    <span>256-Bit SSL/TLS</span>
-                  </div>
-                </div>
-
-                {/* Mode Switcher */}
-                <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-none liquid-glass-well">
-                  <button
-                    type="button"
-                    onClick={() => setCalcMode('emi')}
-                    className={`py-2 px-3 rounded-none font-sans text-xs sm:text-sm font-semibold transition-all ${
-                      calcMode === 'emi'
-                        ? 'bg-white dark:bg-[#1a2238] text-slate-900 dark:text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    Loan EMI Calculator
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCalcMode('fd')}
-                    className={`py-2 px-3 rounded-none font-sans text-xs sm:text-sm font-semibold transition-all ${
-                      calcMode === 'fd'
-                        ? 'bg-white dark:bg-[#1a2238] text-slate-900 dark:text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    Fixed Deposit (FD)
-                  </button>
-                </div>
-
-                {/* Sliders */}
-                <div className="space-y-4">
-                  {/* Amount Slider */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs sm:text-sm">
-                      <label htmlFor="calc-amount" className="font-medium text-slate-600 dark:text-slate-300">
-                        {calcMode === 'emi' ? 'Loan Amount' : 'Deposit Amount'}
-                      </label>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                        {formatINR(calcAmount)}
-                      </span>
-                    </div>
-                    <input
-                      id="calc-amount"
-                      type="range"
-                      min={100000}
-                      max={10000000}
-                      step={50000}
-                      value={calcAmount}
-                      onChange={(e) => setCalcAmount(parseFloat(e.target.value))}
-                      className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-none appearance-none cursor-pointer accent-[#D9480F]"
-                    />
-                    <div className="flex justify-between font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                      <span>₹1L</span>
-                      <span>₹1Cr</span>
-                    </div>
-                  </div>
-
-                  {/* Interest Rate Slider */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs sm:text-sm">
-                      <label htmlFor="calc-rate" className="font-medium text-slate-600 dark:text-slate-300">
-                        Interest Rate (% p.a.)
-                      </label>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                        {calcRate.toFixed(2)}%
-                      </span>
-                    </div>
-                    <input
-                      id="calc-rate"
-                      type="range"
-                      min={5}
-                      max={18}
-                      step={0.05}
-                      value={calcRate}
-                      onChange={(e) => setCalcRate(parseFloat(e.target.value))}
-                      className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-none appearance-none cursor-pointer accent-[#D9480F]"
-                    />
-                    <div className="flex justify-between font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                      <span>5.00%</span>
-                      <span>18.00%</span>
-                    </div>
-                  </div>
-
-                  {/* Tenure Slider */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs sm:text-sm">
-                      <label htmlFor="calc-tenure" className="font-medium text-slate-600 dark:text-slate-300">
-                        Tenure (Years)
-                      </label>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                        {calcTenure} {calcTenure === 1 ? 'Year' : 'Years'}
-                      </span>
-                    </div>
-                    <input
-                      id="calc-tenure"
-                      type="range"
-                      min={1}
-                      max={30}
-                      step={1}
-                      value={calcTenure}
-                      onChange={(e) => setCalcTenure(parseInt(e.target.value, 10))}
-                      className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-none appearance-none cursor-pointer accent-[#D9480F]"
-                    />
-                    <div className="flex justify-between font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                      <span>1 Yr</span>
-                      <span>30 Yrs</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Output Summary Card */}
-                <div className="liquid-glass-well rounded-none p-5 space-y-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-mono text-xs uppercase text-slate-600 dark:text-slate-400 tracking-wider">
-                      {primaryOutputLabel}
-                    </span>
-                    <span className="font-display text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-[#00fe66]">
-                      {primaryOutputValue}
-                    </span>
-                  </div>
-
-                  {/* Visual Ratio Bar */}
-                  <div className="w-full h-2.5 rounded-none bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
-                    <div
-                      className="h-full bg-sky-500 transition-all duration-300"
-                      style={{ width: `${principalPct}%` }}
-                      title={`${sub1Label}: ${principalPct}%`}
-                    />
-                    <div
-                      className="h-full bg-[#00fe66] transition-all duration-300"
-                      style={{ width: `${interestPct}%` }}
-                      title={`${sub2Label}: ${interestPct}%`}
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4 pt-1 text-xs sm:text-sm border-t border-slate-200/60 dark:border-white/10">
-                    <div>
-                      <span className="flex items-center gap-1.5 font-sans text-slate-500 dark:text-slate-400 text-xs">
-                        <span className="w-2 h-2 rounded-full bg-sky-500" />
-                        <span>{sub1Label}</span>
-                      </span>
-                      <span className="font-mono text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-0.5 block">
-                        {sub1Value}
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <span className="flex items-center justify-end gap-1.5 font-sans text-slate-500 dark:text-slate-400 text-xs">
-                        <span className="w-2 h-2 rounded-full bg-[#00fe66]" />
-                        <span>{sub2Label}</span>
-                      </span>
-                      <span className="font-mono text-sm sm:text-base font-semibold text-emerald-600 dark:text-[#00fe66] mt-0.5 block">
-                        {sub2Value}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* =========================================================
-              2. WHY WROTX BUILDS THIS DIFFERENTLY
-             ========================================================= */}
-          <section className="space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-7 space-y-2">
-                <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Why WrotX Builds Finance Websites Differently
-                </h2>
-              </div>
-              <div className="lg:col-span-5">
-                <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Depositors and loan applicants judge a bank's trustworthiness by its website speed, clarity
-                  of FD rates, and transparent EMI calculators. We engineer zero-bloat institutional
-                  platforms without insecure plugins or third-party trackers.
-                </p>
-              </div>
-            </div>
-
-            {/* 3-Column Institutional Trust Strip */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 rounded-none space-y-3"
-              >
-                <div className="w-10 h-10 rounded-none bg-sky-100 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                  <ShieldCheck size={22} strokeWidth={2.2} />
-                </div>
-                <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                  Zero-Bloat Security
-                </h3>
-                <p className="font-sans text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  No vulnerable CMS plugins, no third-party ad trackers, and strict Content Security Policy
-                  (CSP) headers enforced by default.
-                </p>
-              </div>
-
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 rounded-none space-y-3"
-              >
-                <div className="w-10 h-10 rounded-none bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <Code2 size={22} strokeWidth={2.2} />
-                </div>
-                <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                  100% Source Code Ownership
-                </h3>
-                <p className="font-sans text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Full repository and asset handover to your bank's IT or compliance team. No proprietary
-                  vendor lock-in or recurring platform fees.
-                </p>
-              </div>
-
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 rounded-none space-y-3"
-              >
-                <div className="w-10 h-10 rounded-none bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                  <Headphones size={22} strokeWidth={2.2} />
-                </div>
-                <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                  60 Days Free Post-Launch Support
-                </h3>
-                <p className="font-sans text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Dedicated engineering support for rate table updates, statutory circular uploads, and staff
-                  onboarding after your site goes live.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* =========================================================
-              3. WHO WE BUILD FINANCE WEBSITES FOR (4-Quadrant Grid)
-             ========================================================= */}
-          <section className="space-y-8">
-            <div className="space-y-2 max-w-2xl">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Who We Build Finance Websites For
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                Tailored digital architecture for regulated financial entities, lending intermediaries, and
-                advisory practices across Mumbai and India.
               </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Quadrant 1 */}
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 sm:p-7 rounded-none space-y-5 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shadow-sm">
-                      <Landmark size={22} strokeWidth={2.2} />
-                    </div>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold">
-                      01 / BANKING
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                    Co-operative Banks &amp; Credit Societies
-                  </h3>
-                  <p className="font-sans text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Digital branch presence with daily deposit rate charts, loan scheme breakdowns, annual
-                    report downloads, and tender notices.
-                  </p>
+              <div className="bfw-facts">
+                <div>
+                  <b>From ₹6,999</b>starting price
                 </div>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="px-3 py-1 rounded-none bg-slate-100/80 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Deposit rate tables
-                  </span>
-                  <span className="px-3 py-1 rounded-none bg-slate-100/80 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Branch &amp; ATM locator
-                  </span>
-                  <span className="px-3 py-1 rounded-none bg-emerald-100/80 dark:bg-emerald-950/60 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                    Statutory disclosure ready
-                  </span>
+                <div>
+                  <b>1 week</b>to go live
                 </div>
-              </div>
-
-              {/* Quadrant 2 */}
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 sm:p-7 rounded-none space-y-5 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-none bg-blue-600 text-white flex items-center justify-center shadow-sm">
-                      <Building2 size={22} strokeWidth={2.2} />
-                    </div>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold">
-                      02 / LENDING
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                    NBFCs &amp; Direct Selling Agents (DSAs)
-                  </h3>
-                  <p className="font-sans text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    High-converting loan intake funnels for home loans, business loans, and loan against
-                    property (LAP) with instant EMI tools.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="px-3 py-1 rounded-none bg-slate-100/80 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Interactive EMI calculator
-                  </span>
-                  <span className="px-3 py-1 rounded-none bg-emerald-100/80 dark:bg-emerald-950/60 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                    Pre-qualified lead intake
-                  </span>
-                </div>
-              </div>
-
-              {/* Quadrant 3 */}
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 sm:p-7 rounded-none space-y-5 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-none bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-                      <TrendingUp size={22} strokeWidth={2.2} />
-                    </div>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold">
-                      03 / WEALTH
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                    Wealth Managers &amp; Investment Advisors
-                  </h3>
-                  <p className="font-sans text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Authoritative websites showcasing mutual fund advisory, portfolio management services
-                    (PMS), and retirement planning.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="px-3 py-1 rounded-none bg-slate-100/80 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    SIP &amp; lumpsum calculators
-                  </span>
-                  <span className="px-3 py-1 rounded-none bg-emerald-100/80 dark:bg-emerald-950/60 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                    SEBI compliance disclaimers
-                  </span>
-                </div>
-              </div>
-
-              {/* Quadrant 4 */}
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-6 sm:p-7 rounded-none space-y-5 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-none bg-amber-600 text-white flex items-center justify-center shadow-sm">
-                      <Receipt size={22} strokeWidth={2.2} />
-                    </div>
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold">
-                      04 / ADVISORY
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                    Chartered Accountants &amp; Tax Consultants
-                  </h3>
-                  <p className="font-sans text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Professional portals with GST/TDS calculators, audit service guides, and secure client
-                    document submission links.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="px-3 py-1 rounded-none bg-slate-100/80 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    GST &amp; tax calculation tools
-                  </span>
-                  <span className="px-3 py-1 rounded-none bg-slate-100/80 dark:bg-slate-800/80 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Direct consultation calendar
-                  </span>
-                  <span className="px-3 py-1 rounded-none bg-emerald-100/80 dark:bg-emerald-950/60 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                    Encrypted lead intake
-                  </span>
+                <div>
+                  <b>60 days</b>free support
                 </div>
               </div>
             </div>
-          </section>
 
-          {/* =========================================================
-              4. BUILT-IN FEATURES (Technical Specifications)
-             ========================================================= */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Built-in Features for Banking &amp; Finance Websites
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                Every WrotX financial build ships with precision-engineered modules designed for regulatory
-                clarity, mobile speed, and effortless rate management.
-              </p>
-
-              {/* Performance Callout Card */}
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card p-5 rounded-none space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Core Performance Target
-                  </span>
-                  <span className="font-mono text-base font-bold text-emerald-600 dark:text-[#00fe66]">99+ Lighthouse</span>
+            <div className="bfw-hv" aria-label="A bank website showing today's fixed deposit rates">
+              <div className="bfw-arch">
+                <div className="bfw-lk">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <rect x="3" y="7" width="10" height="7" rx="2" fill="var(--bfw-g)" />
+                    <path
+                      d="M5 7V5a3 3 0 0 1 6 0v2"
+                      stroke="var(--bfw-g)"
+                      strokeWidth="1.8"
+                    />
+                  </svg>
+                  Secure connection
                 </div>
-                <p className="font-sans text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Sub-second page loads on 4G mobile networks across Maharashtra and India.
-                </p>
+                <h4>Fixed Deposit rates</h4>
+                <small>Sample rates · updated today, 9:30 AM</small>
+                <table className="bfw-rt">
+                  <thead>
+                    <tr>
+                      <th>Period</th>
+                      <th>Rate p.a.</th>
+                      <th>Senior citizens</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {HERO_SAMPLE_RATES.map((row) => (
+                      <tr key={row.period}>
+                        <td>{row.period}</td>
+                        <td>{row.regular}</td>
+                        <td>{row.senior}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="bfw-stp">
+                <i />
+                <i />
+                <i />
               </div>
             </div>
+          </div>
+        </header>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {[
-                'Interactive loan EMI, SIP investment, and fixed deposit interest calculators',
-                'Mobile-responsive interest rate charts for FD, RD, gold loans, and home loans',
-                'Branch and ATM locator with Google Maps directions and direct branch phone extensions',
-                'Dedicated statutory disclosure sections for Citizen Charters, KYC guidelines, and annual audited financials',
-                'Bank-grade frontend security: strict Content Security Policy (CSP), HTTPS enforcement, and zero tracker bloat',
-                'Easy staff portal or sheet integration to update daily interest rates and notices without a web developer',
-              ].map((feat, i) => (
-                <div
-                  key={i}
-                  onPointerMove={handlePointerMove}
-                  className="liquid-glass-card p-4 rounded-none flex items-start gap-3"
-                >
-                  <CheckCircle2 size={19} className="text-emerald-500 shrink-0 mt-0.5" />
-                  <span className="font-sans text-sm text-slate-700 dark:text-slate-200 leading-snug">
-                    {feat}
-                  </span>
-                </div>
-              ))}
-
-              <div
-                onPointerMove={handlePointerMove}
-                className="liquid-glass-card highlight p-4 rounded-none flex items-start gap-3 sm:col-span-2"
-              >
-                <CheckCircle2 size={19} className="text-emerald-500 shrink-0 mt-0.5" />
-                <span className="font-sans text-sm font-semibold text-slate-900 dark:text-white leading-snug">
-                  Full source code handover and 60 days free post-launch support
-                </span>
-              </div>
-            </div>
-          </section>
-
-          {/* =========================================================
-              5. HOW YOUR BANKING WEBSITE GOES LIVE (1-Week Delivery)
-             ========================================================= */}
-          <section className="space-y-8">
-            <div className="space-y-2 max-w-2xl">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                How Your Banking Website Goes Live
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {[
-                {
-                  step: '01',
-                  time: 'Day 1-2',
-                  title: 'Scheme Architecture & Compliance Plan',
-                  desc: 'We map your deposit schemes, loan products, regulatory disclosures, and branch directory into a clear institutional sitemap.',
-                },
-                {
-                  step: '02',
-                  time: 'Day 3-4',
-                  title: 'Interactive Calculator & Rate UX Preview',
-                  desc: 'Management tests loan calculators, rate tables, and inquiry flows on mobile and desktop before launch.',
-                },
-                {
-                  step: '03',
-                  time: 'Day 5-6',
-                  title: 'Security Hardening & Routing',
-                  desc: 'SSL/TLS encryption, strict CSP header security, and private client submission routing are configured and audited.',
-                },
-                {
-                  step: '04',
-                  time: 'Day 7',
-                  title: 'Launch & Training',
-                  desc: 'Delivered in 1 week with staff training on rate updates, full source code handover, and 60 days free support.',
-                  highlight: true,
-                },
-              ].map((st, i) => (
-                <div
-                  key={i}
-                  onPointerMove={handlePointerMove}
-                  className={`liquid-glass-card p-6 rounded-none space-y-3 ${
-                    st.highlight ? 'highlight' : ''
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-2xl font-bold ${
-                        st.highlight ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#D9480F]'
-                      }`}
-                    >
-                      {st.step}
-                    </span>
-                    <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
-                      {st.time}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-base font-bold text-slate-900 dark:text-white leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {st.desc}
-                  </p>
+        {/* Why WrotX */}
+        <section className="bfw-section" style={{ paddingTop: 30 }}>
+          <div className="bfw-wrap">
+            <span className="bfw-kk">Why WrotX</span>
+            <h2>
+              Trust is built <em>before</em> anyone walks in
+            </h2>
+            <p className="bfw-lead">
+              Depositors and loan applicants judge a bank by its website: how fast it opens, how
+              clear the rates are, and how honest the calculators feel.
+            </p>
+            <div className="bfw-pl">
+              {PILLARS.map((item) => (
+                <div key={item.num}>
+                  <b>{item.num}</b>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
                 </div>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* =========================================================
-              6. FREQUENTLY ASKED QUESTIONS (Accordion)
-             ========================================================= */}
-          <section className="space-y-8 max-w-4xl mx-auto w-full">
-            <div className="space-y-2 text-center">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Frequently Asked Questions
-              </h2>
-            </div>
+        {/* Calculators */}
+        <section className="bfw-section" style={{ paddingTop: 0 }}>
+          <div className="bfw-wrap">
+            <span className="bfw-kk">Try the calculators</span>
+            <h2>
+              Calculators your customers will <em>actually use</em>
+            </h2>
+            <p className="bfw-lead">
+              Built into your website and tuned to your own schemes. Move the sliders.
+            </p>
 
-            <div className="space-y-3">
-              {FAQS.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={idx}
-                    onPointerMove={handlePointerMove}
-                    className="liquid-glass-card rounded-none overflow-hidden"
-                  >
+            <div className="bfw-cg">
+              <div>
+                <div className="bfw-tb">
+                  {CALC_CONFIGS.map((modeCfg, idx) => (
                     <button
+                      key={modeCfg.label}
                       type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 transition-colors"
-                      aria-expanded={isOpen}
+                      aria-pressed={calcMode === idx}
+                      onClick={() => handleModeChange(idx as CalcMode)}
                     >
-                      <span className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
-                        {faq.q}
-                      </span>
-                      <ChevronDown
-                        size={18}
-                        className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#D9480F]' : ''
-                        }`}
-                      />
+                      {modeCfg.label}
                     </button>
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 sm:pb-6 font-sans text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/50 dark:border-white/10 pt-3">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+                  ))}
+                </div>
 
-          {/* =========================================================
-              7. BOTTOM CTA BANNER
-             ========================================================= */}
-          <section
-            onPointerMove={handlePointerMove}
-            className="liquid-glass-card p-8 sm:p-12 rounded-none space-y-6"
-          >
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="space-y-2 max-w-2xl">
-                <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-                  Ready to Upgrade Your Financial Institution's Digital Presence?
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Get a free interactive preview tailored to your bank, NBFC, or advisory practice - starting from ₹6,999.
-                </p>
+                <div className="bfw-sl">
+                  <label htmlFor="bfw-s1">
+                    <span>{cfg.l1}</span>
+                    <b>{formatInr(amount)}</b>
+                  </label>
+                  <input
+                    id="bfw-s1"
+                    type="range"
+                    min={cfg.s1[0]}
+                    max={cfg.s1[1]}
+                    step={cfg.s1[2]}
+                    value={amount}
+                    onChange={(e) => setAmount(Number(e.target.value))}
+                    style={{ '--p': `${pPct}%` } as React.CSSProperties}
+                  />
+                  <small>
+                    <span>{formatInr(cfg.s1[0])}</span>
+                    <span>{formatInr(cfg.s1[1])}</span>
+                  </small>
+                </div>
+
+                <div className="bfw-sl">
+                  <label htmlFor="bfw-s2">
+                    <span>Interest rate (% a year)</span>
+                    <b>{rate.toFixed(2)}%</b>
+                  </label>
+                  <input
+                    id="bfw-s2"
+                    type="range"
+                    min={cfg.s2[0]}
+                    max={cfg.s2[1]}
+                    step={cfg.s2[2]}
+                    value={rate}
+                    onChange={(e) => setRate(Number(e.target.value))}
+                    style={{ '--p': `${rPct}%` } as React.CSSProperties}
+                  />
+                  <small>
+                    <span>{cfg.s2[0]}%</span>
+                    <span>{cfg.s2[1]}%</span>
+                  </small>
+                </div>
+
+                <div className="bfw-sl">
+                  <label htmlFor="bfw-s3">
+                    <span>Period (years)</span>
+                    <b>
+                      {years} {years === 1 ? 'year' : 'years'}
+                    </b>
+                  </label>
+                  <input
+                    id="bfw-s3"
+                    type="range"
+                    min={cfg.s3[0]}
+                    max={cfg.s3[1]}
+                    step={cfg.s3[2]}
+                    value={years}
+                    onChange={(e) => setYears(Number(e.target.value))}
+                    style={{ '--p': `${yPct}%` } as React.CSSProperties}
+                  />
+                  <small>
+                    <span>{cfg.s3[0]} yr</span>
+                    <span>{cfg.s3[1]} yr</span>
+                  </small>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[46px] bg-[#00fe66] text-[#00280b] font-mono text-xs sm:text-sm uppercase font-bold px-6 py-3 rounded-none shadow-[3px_3px_0px_#00280b] hover:translate-y-[-1px] transition-all"
-                >
-                  <MessageCircle size={17} strokeWidth={2.2} />
-                  <span>Chat on WhatsApp</span>
-                  <ArrowUpRight size={15} strokeWidth={2.2} />
-                </a>
+              <div className="bfw-dn">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="80" stroke="var(--bfw-donut-bg)" />
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="80"
+                    stroke="var(--bfw-g)"
+                    strokeDasharray={`${502.65 * share} 502.65`}
+                    strokeDashoffset="0"
+                    transform="rotate(-90 100 100)"
+                  />
+                </svg>
+                <div className="bfw-dc">
+                  <small>{cfg.rl}</small>
+                  <b>{formatInr(mainVal)}</b>
+                </div>
+                <div className="bfw-lg">
+                  <span>
+                    <i style={{ background: 'var(--bfw-g)' }} />
+                    <div>
+                      <small>{cfg.p1}</small>
+                      <b>{formatInr(amount)}</b>
+                    </div>
+                  </span>
+                  <span>
+                    <i style={{ background: 'var(--bfw-donut-bg)' }} />
+                    <div>
+                      <small>{cfg.p2}</small>
+                      <b>{formatInr(interestVal)}</b>
+                    </div>
+                  </span>
+                </div>
+                <p className="bfw-ex">Example figures. Your own schemes and rates go here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                <button
-                  type="button"
-                  onClick={() => openPreviewModal('website')}
-                  className="inline-flex items-center gap-2 min-h-[46px] bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-mono text-xs sm:text-sm uppercase font-bold px-6 py-3 rounded-none shadow-[3px_3px_0px_rgba(0,0,0,0.2)] hover:translate-y-[-1px] transition-all cursor-pointer"
+        {/* Who we build for */}
+        <section id="who" className="bfw-section" style={{ paddingTop: 0 }}>
+          <div className="bfw-wrap">
+            <span className="bfw-kk">Who we build for</span>
+            <h2>
+              One website for every kind of <em>finance business</em>
+            </h2>
+            <p className="bfw-lead">
+              Built for banks, lenders and advisors across Mumbai and India.
+            </p>
+            <div className="bfw-ld">
+              <div className="bfw-lh">
+                <span>No.</span>
+                <span>Your business</span>
+                <span>What your website shows</span>
+              </div>
+              {SEGMENTS.map((seg) => (
+                <div key={seg.num} className="bfw-lr">
+                  <span className="bfw-n">{seg.num}</span>
+                  <div>
+                    <small>{seg.tag}</small>
+                    <h3>{seg.title}</h3>
+                  </div>
+                  <p>{seg.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Staff-friendly demo */}
+        <section className="bfw-section" style={{ paddingTop: 0 }}>
+          <div className="bfw-wrap">
+            <span className="bfw-kk">Staff-friendly</span>
+            <h2>
+              Update rates in <em>seconds</em>, no developer
+            </h2>
+            <p className="bfw-lead">
+              Your branch officers use a simple screen or sheet. The public website changes straight
+              away. Try it below.
+            </p>
+            <div className="bfw-sd">
+              <div className="bfw-pn">
+                <h4>Staff screen</h4>
+                <small>Branch officer · sample</small>
+                <label htmlFor="bfw-pr">Which rate?</label>
+                <select
+                  id="bfw-pr"
+                  value={selectedIdx}
+                  onChange={(e) => handleSelectPeriod(Number(e.target.value))}
                 >
-                  <Calendar size={17} strokeWidth={2.2} />
-                  <span>Schedule Consultation</span>
+                  {RATE_PERIODS.map((label, idx) => (
+                    <option key={label} value={idx}>
+                      FD · {label}
+                    </option>
+                  ))}
+                </select>
+                <label>New rate (% a year)</label>
+                <div className="bfw-st">
+                  <button
+                    type="button"
+                    aria-label="Decrease rate"
+                    onClick={() => adjustRate(-0.05)}
+                  >
+                    −
+                  </button>
+                  <b>{draftRate.toFixed(2)}%</b>
+                  <button
+                    type="button"
+                    aria-label="Increase rate"
+                    onClick={() => adjustRate(0.05)}
+                  >
+                    +
+                  </button>
+                </div>
+                <button type="button" className="bfw-btn" onClick={handlePublishRate}>
+                  Publish to website
                 </button>
               </div>
+
+              <div className="bfw-ar" aria-hidden="true">
+                →
+              </div>
+
+              <div className="bfw-pn bfw-pb bfw-bd">
+                <h4>Your public website</h4>
+                <small>What customers see</small>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Period</th>
+                      <th>Rate p.a.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {publishedRates.map((r, idx) => (
+                      <tr
+                        key={`${idx}-${flashRow === idx ? flashSeq : 0}`}
+                        className={flashRow === idx ? 'bfw-fl' : undefined}
+                      >
+                        <td>{RATE_PERIODS[idx]}</td>
+                        <td>{r.toFixed(2)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="bfw-up">{statusMsg}</p>
+              </div>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
+
+        {/* Everything in the package */}
+        <section className="bfw-section" style={{ paddingTop: 0 }}>
+          <div className="bfw-wrap">
+            <span className="bfw-kk">What’s inside</span>
+            <h2>
+              Everything in the <em>package</em>
+            </h2>
+            <div className="bfw-ix">
+              {PACKAGE_ITEMS.map((item) => (
+                <p key={item}>
+                  <span>{item}</span>
+                  <i />
+                  <b>✓</b>
+                </p>
+              ))}
+            </div>
+            <p className="bfw-lead" style={{ marginTop: 22, fontSize: 16 }}>
+              Fast on mobile too, built to open in about a second on 4G across Maharashtra and India.
+            </p>
+          </div>
+        </section>
+
+        {/* 1 week day by day */}
+        <section className="bfw-section" style={{ paddingTop: 0 }}>
+          <div className="bfw-wrap">
+            <span className="bfw-kk">How it goes live</span>
+            <h2>
+              Live in <em>1 week</em>, day by day
+            </h2>
+            <div className="bfw-dy">
+              {WEEK_TIMELINE.map((step) => (
+                <div key={step.day} className="bfw-dr">
+                  <b>{step.day}</b>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                  <div>
+                    <div className="bfw-pbar">
+                      <i style={{ width: step.pct }} />
+                    </div>
+                    <small>{step.label}</small>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Door CTA */}
+        <section className="bfw-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
+          <div className="bfw-wrap">
+            <div className="bfw-door">
+              <h2>
+                Ready to upgrade your <em>digital presence</em>?
+              </h2>
+              <p>
+                Get a free interactive preview made for your bank, NBFC or advisory practice.
+              </p>
+              <Link className="bfw-btn" to="/contact?mode=preview">
+                Get free preview
+              </Link>
+              <a className="bfw-tel" href={`tel:${SITE_CONFIG.phones[0].tel}`}>
+                or schedule a consultation
+              </a>
+            </div>
+            <div className="bfw-base" />
+          </div>
+        </section>
+
+        {/* FAQs & Related Links */}
+        <section className="bfw-section">
+          <div className="bfw-wrap bfw-fq">
+            <div>
+              <h2>Questions we hear</h2>
+            </div>
+            <div>
+              {FAQS.map((item) => (
+                <details key={item.q} open={item.defaultOpen}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <div className="bfw-wrap">
+            <div className="bfw-rel">
+              {RELATED_SERVICES.map((rel) => (
+                <Link key={rel.to} to={rel.to}>
+                  <div>
+                    {rel.title}
+                    <small>{rel.desc}</small>
+                  </div>
+                  →
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </article>
     </>
   );

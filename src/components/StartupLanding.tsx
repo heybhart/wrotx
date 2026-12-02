@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHead } from './PageHead';
 import { getServicePageMeta } from '../config/seo';
-import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
 import type { ServicePageData } from '../data/servicePagesData';
 
 interface StartupLandingProps {
@@ -92,9 +91,6 @@ const RELATED_SERVICES = [
 
 export const StartupLanding: React.FC<StartupLandingProps> = ({ page }) => {
   const meta = getServicePageMeta(page);
-  const whatsappUrl = getWhatsappUrl(
-    "Hi WrotX! I am interested in Startup Website & Landing Page Development. Let's discuss our project."
-  );
 
   // Walkthrough auto-cycle state (stops on user interaction)
   const [stepIdx, setStepIdx] = useState(0);
@@ -147,18 +143,10 @@ export const StartupLanding: React.FC<StartupLandingProps> = ({ page }) => {
                   pitch.
                 </p>
                 <p style={{ marginTop: 30 }}>
-                  <a
-                    className="swx-btn"
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <Link className="swx-btn" to="/contact?mode=preview">
                     Get free preview
-                  </a>
+                  </Link>
                 </p>
-                <a className="swx-tel" href={`tel:${SITE_CONFIG.phones[0].tel}`}>
-                  or call {SITE_CONFIG.phones[0].display}
-                </a>
                 <div className="swx-facts">
                   <div>
                     <b>From ₹6,999</b>starting price
@@ -596,17 +584,9 @@ export const StartupLanding: React.FC<StartupLandingProps> = ({ page }) => {
                   Get a custom-designed website built around your startup. We will send you a free
                   preview first.
                 </p>
-                <a
-                  className="swx-btn"
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Get free preview
-                </a>
-                <a className="swx-tel" href={`tel:${SITE_CONFIG.phones[0].tel}`}>
-                  or book a founder call
-                </a>
+                <Link className="swx-btn" to="/contact">
+                  Connect with us
+                </Link>
               </div>
             </div>
           </section>
@@ -616,7 +596,6 @@ export const StartupLanding: React.FC<StartupLandingProps> = ({ page }) => {
             <div className="swx-wrap swx-fq">
               <div>
                 <h2>Questions we hear</h2>
-                <p className="swx-lead">Still unsure? Call {SITE_CONFIG.phones[0].display}.</p>
               </div>
               <div>
                 {FAQS.map((item) => (

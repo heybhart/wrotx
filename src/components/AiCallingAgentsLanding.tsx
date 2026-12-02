@@ -665,7 +665,6 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
           <div className="aca-wrap aca-fq">
             <div>
               <h2>Questions we hear</h2>
-              <p className="aca-lead">Still unsure? Call +91 9322208664.</p>
             </div>
             <div>
               {FAQS.map((faq) => (

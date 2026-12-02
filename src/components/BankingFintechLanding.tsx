@@ -5,7 +5,6 @@ import { FintechHeroDashboard } from './FintechHeroDashboard';
 import { Breadcrumb } from './Breadcrumb';
 import { PageHead } from './PageHead';
 import { getServicePageMeta } from '../config/seo';
-import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
 import { usePreviewModal } from '../context/PreviewModalContext';
 import type { ServicePageData } from '../data/servicePagesData';
 
@@ -20,9 +19,6 @@ function formatINR(val: number): string {
 export const BankingFintechLanding: React.FC<BankingFintechLandingProps> = ({ page }) => {
   const { openPreviewModal } = usePreviewModal();
   const meta = getServicePageMeta(page);
-  const whatsappUrl = getWhatsappUrl(
-    `Hi ${SITE_CONFIG.brandName}! I am interested in Software & Automation for Banking, NBFC & Finance Teams. Please share details.`
-  );
 
   // Business Types Tab Switcher state
   const [activeTab, setActiveTab] = useState<number>(0);
@@ -159,15 +155,13 @@ export const BankingFintechLanding: React.FC<BankingFintechLandingProps> = ({ pa
 
                 {/* Hero CTAs */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to="/contact"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-sans font-bold text-base text-[#10131a] bg-[#1ff27a] hover:bg-[#1de071] border-2 border-[#10131a] shadow-[4px_4px_0px_#10131a] transition-transform hover:-translate-y-0.5 cursor-pointer"
                   >
                     <MessageCircle size={18} strokeWidth={2.4} />
-                    <span>Chat on WhatsApp</span>
-                  </a>
+                    <span>Let&apos;s Talk</span>
+                  </Link>
 
                   <button
                     type="button"
