@@ -18,9 +18,27 @@ import { CONTACT_SERVICE_OPTIONS } from '../data/servicesData';
 import { SITE_CONFIG, getWhatsappUrl } from '../config/site';
 
 type PanelMode = 'contact' | 'preview';
-type SubmissionState = { contact: boolean; preview: boolean };
+type SubmissionTimestamps = { contact: number | null; preview: number | null };
 
 const SUBMISSION_STORAGE_KEY = 'wrotx_contact_submissions_v1';
+const LOCK_DURATION_MS = 24 * 60 * 60 * 1000;
+
+const getActiveTimestamp = (val: unknown, now: number): number | null =>
+  typeof val === 'number' && Number.isFinite(val) && val <= now && now - val < LOCK_DURATION_MS
+    ? val
+    : null;
+
+const persistTimestamps = (next: SubmissionTimestamps) => {
+  try {
+    if (next.contact === null && next.preview === null) {
+      window.localStorage.removeItem(SUBMISSION_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(SUBMISSION_STORAGE_KEY, JSON.stringify(next));
+    }
+  } catch {
+    // Ignore storage write errors
+  }
+};
 
 export const ContactSplitCard: React.FC = () => {
   const [mode, setMode] = useState<PanelMode>('contact');
@@ -41,10 +59,10 @@ export const ContactSplitCard: React.FC = () => {
   const [previewPhone, setPreviewPhone] = useState('');
   const [previewDesc, setPreviewDesc] = useState('');
 
-  // One submission per mode per user
-  const [submitted, setSubmitted] = useState<SubmissionState>({
-    contact: false,
-    preview: false,
+  // One submission per mode per user for 24 hours
+  const [submittedAt, setSubmittedAt] = useState<SubmissionTimestamps>({
+    contact: null,
+    preview: null,
   });
 
   // Floating toast state (used for validation / delivery errors)
@@ -57,10 +75,13 @@ export const ContactSplitCard: React.FC = () => {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
-          setSubmitted({
-            contact: Boolean(parsed.contact),
-            preview: Boolean(parsed.preview),
-          });
+          const now = Date.now();
+          const next: SubmissionTimestamps = {
+            contact: getActiveTimestamp(parsed.contact, now),
+            preview: getActiveTimestamp(parsed.preview, now),
+          };
+          setSubmittedAt(next);
+          persistTimestamps(next);
         }
       }
     } catch {
@@ -73,16 +94,48 @@ export const ContactSplitCard: React.FC = () => {
     };
   }, []);
 
+  // Automatically unlock once the 24-hour window elapses, even if the tab stays open
+  useEffect(() => {
+    const active = [submittedAt.contact, submittedAt.preview].filter(
+      (ts): ts is number => ts !== null
+    );
+    if (active.length === 0) return;
+
+    const now = Date.now();
+    const nextExpiry = Math.min(...active.map((ts) => Math.max(0, ts + LOCK_DURATION_MS - now)));
+    const unlockTimer = window.setTimeout(() => {
+      const checkNow = Date.now();
+      setSubmittedAt((prev) => {
+        const next: SubmissionTimestamps = {
+          contact: getActiveTimestamp(prev.contact, checkNow),
+          preview: getActiveTimestamp(prev.preview, checkNow),
+        };
+        persistTimestamps(next);
+        return next;
+      });
+    }, nextExpiry + 50);
+
+    return () => window.clearTimeout(unlockTimer);
+  }, [submittedAt]);
+
   const markSubmitted = (target: PanelMode) => {
-    setSubmitted((prev) => {
-      const next = { ...prev, [target]: true };
-      try {
-        window.localStorage.setItem(SUBMISSION_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage write errors
-      }
+    const now = Date.now();
+    setSubmittedAt((prev) => {
+      const next: SubmissionTimestamps = {
+        contact: target === 'contact' ? now : getActiveTimestamp(prev.contact, now),
+        preview: target === 'preview' ? now : getActiveTimestamp(prev.preview, now),
+      };
+      persistTimestamps(next);
       return next;
     });
+  };
+
+  const isLocked = (target: PanelMode) =>
+    getActiveTimestamp(submittedAt[target], Date.now()) !== null;
+
+  const submitted = {
+    contact: submittedAt.contact !== null,
+    preview: submittedAt.preview !== null,
   };
 
   const showToast = (text: string, isError = false) => {
@@ -157,7 +210,7 @@ export const ContactSplitCard: React.FC = () => {
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitted.contact || isSubmitting) return;
+    if (isLocked('contact') || isSubmitting) return;
     if (!contactName.trim() || !contactPhone.trim() || !contactService) {
       showToast('Please fill in your name, phone, and service.', true);
       return;
@@ -182,7 +235,7 @@ export const ContactSplitCard: React.FC = () => {
 
   const handlePreviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitted.preview || isSubmitting) return;
+    if (isLocked('preview') || isSubmitting) return;
     if (
       !previewBusiness.trim() ||
       !previewIndustry.trim() ||
@@ -685,8 +738,8 @@ export const ContactSplitCard: React.FC = () => {
 
                   <p className="font-sans text-base sm:text-[17px] text-[#3a3400] leading-relaxed font-medium mb-8">
                     {isPreview
-                      ? 'Thank you for sharing your business brief with WrotX. Our team is reviewing your details and will send your custom 48-hour interactive preview directly on WhatsApp. Please wait for our response.'
-                      : 'Thank you for reaching out to WrotX. Our team has received your inquiry and will get back to you on WhatsApp or phone shortly. Please wait for our response.'}
+                      ? 'Thank you for sharing your business brief with WrotX. Our team is reviewing your details and will send your custom 48-hour interactive preview directly on WhatsApp. Please wait for our response — you can send another request after 24 hours.'
+                      : 'Thank you for reaching out to WrotX. Our team has received your inquiry and will get back to you on WhatsApp or phone shortly. Please wait for our response — you can send another inquiry after 24 hours.'}
                   </p>
 
                   {isPreview && !submitted.contact ? (
