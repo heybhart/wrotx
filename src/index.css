@@ -3644,9 +3644,9 @@ a, button {
   position: absolute;
   left: 0;
   right: 0;
-  border: 3px solid var(--hero-line);
+  border: 3px solid #0E1330;
   border-radius: 20px;
-  background: var(--hero-card);
+  background: #ffffff;
   padding: 22px 24px;
   cursor: pointer;
   user-select: none;
@@ -3666,11 +3666,11 @@ a, button {
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin-bottom: 6px;
-  color: var(--hero-ink);
+  color: #0E1330;
 }
 .hero-slab p {
   margin: 0;
-  color: var(--hero-mut);
+  color: #4A5070;
   font-size: 0.98rem;
   line-height: 1.45;
 }
