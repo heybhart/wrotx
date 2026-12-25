@@ -148,6 +148,7 @@ export function getHomeSchemas(): Record<string, unknown>[] {
             '@type': 'Offer',
             price: String(prices.aiCalling.amount),
             priceCurrency: 'INR',
+            description: '₹15,000 one-time setup + ₹6 per calling minute (1 credit = 1 minute)',
             availability: 'https://schema.org/InStock',
             url: `${domain}/ai-calling-agents`,
           },
@@ -268,6 +269,12 @@ export function getServicePageMeta(page: ServicePageData): RouteSeoMeta {
             '@type': 'Offer',
             price: String(page.priceAmount),
             priceCurrency: 'INR',
+            ...(page.slug === '/ai-calling-agents'
+              ? {
+                  description:
+                    '₹15,000 one-time setup + ₹6 per calling minute. 1 credit = 1 minute.',
+                }
+              : {}),
             availability: 'https://schema.org/InStock',
             url: canonicalUrl,
           },

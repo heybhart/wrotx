@@ -10,7 +10,7 @@ const { prices, support, brandName } = SITE_CONFIG;
 export const HOME_FAQS_DATA: FaqItem[] = [
   {
     question: `How much does a website, custom software, or AI agent cost at ${brandName}?`,
-    answer: `Our business websites start from ${prices.websites.formatted}, custom software and web applications start from ${prices.software.formatted}, AI assistants & WhatsApp automation start from ${prices.aiAssistants.formatted}, AI calling agents start from ${prices.aiCalling.formatted}, and custom automation is quoted per scope. All pricing is transparent with zero hidden charges.`,
+    answer: `Our business websites start from ${prices.websites.formatted}, custom software and web applications start from ${prices.software.formatted}, AI assistants & WhatsApp automation start from ${prices.aiAssistants.formatted}, AI calling agents are ${prices.aiCalling.summaryLabel}, and custom automation is quoted per scope. All pricing is transparent with zero hidden charges.`,
   },
   {
     question: 'What is the delivery timeline for projects?',

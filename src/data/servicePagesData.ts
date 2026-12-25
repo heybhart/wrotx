@@ -239,7 +239,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'How much does AI agent development cost in India?',
-        answer: `AI assistants and WhatsApp conversational bots start from ${prices.aiAssistants.formatted}. Voice-enabled AI calling agents start from ${prices.aiCalling.formatted}. Multi-system enterprise automations are quoted based on integrations.`,
+        answer: `AI assistants and WhatsApp conversational bots start from ${prices.aiAssistants.formatted}. Voice-enabled AI calling agents are ${prices.aiCalling.summaryLabel}. Multi-system enterprise automations are quoted based on integrations.`,
       },
       {
         question: 'How long does it take to build and test an AI assistant?',
@@ -418,11 +418,11 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     badge: 'AI VOICE AGENTS',
     badgeBgClass: 'bg-[#ffe600] text-[#131b2e]',
     title: 'AI Calling Agents India',
-    metaTitle: `AI Calling Agents India (${prices.aiCalling.fromLabel}) | ${brandName}`,
-    metaDescription: `24/7 AI voice calling agents for Indian businesses from ${prices.aiCalling.formatted}. Natural Hindi, Hinglish & English calls, delivered in ${prices.aiCalling.timeline}.`,
+    metaTitle: `AI Calling Agent India | Hindi Voice AI | ${brandName}`,
+    metaDescription: `AI voice calling agents for Indian businesses in Hindi, Hinglish and English. ₹15,000 setup, then ₹6 per minute. Live in ${prices.aiCalling.timeline}.`,
     h1: 'AI Calling Agents for Indian Businesses in Hindi & English',
-    lead: `Answer every inbound call and follow up on leads in seconds. Natural Hindi, Hinglish, and Indian English voice agents starting from ${prices.aiCalling.formatted}.`,
-    priceFrom: prices.aiCalling.fromLabel,
+    lead: `Answer every inbound call and follow up on leads in seconds. Natural Hindi, Hinglish, and Indian English voice agents. ₹15,000 one-time setup + ₹6 per calling minute.`,
+    priceFrom: '₹15,000 setup',
     priceAmount: prices.aiCalling.amount,
     timeline: prices.aiCalling.timelineLabel,
     introParagraphs: [
@@ -509,7 +509,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'How much does an AI calling agent cost in India?',
-        answer: `AI calling agent setup starts from ${prices.aiCalling.formatted}. Ongoing telephony and AI voice minute usage is billed directly through your chosen providers at actuals.`,
+        answer: 'WrotX charges a one-time setup fee of ₹15,000. Calls use prepaid credits at ₹6 per minute, so 500 minutes cost ₹3,000 and 1,000 minutes cost ₹6,000.',
       },
       {
         question: 'Can the voice agent speak both Hindi and English?',

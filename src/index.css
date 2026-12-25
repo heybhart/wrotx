@@ -4932,6 +4932,22 @@ a, button {
   align-items: center;
 }
 
+.pf-call-demo {
+  --pf-bg: #fffdfa;
+  --pf-ink: #1a2238;
+  --pf-mut: #5b6478;
+  --pf-acc: #f0480f;
+  --pf-line: #ebe5de;
+}
+
+.dark .pf-call-demo {
+  --pf-bg: #090d16;
+  --pf-ink: #f8fafc;
+  --pf-mut: #94a3b8;
+  --pf-acc: #f0480f;
+  --pf-line: rgba(255, 255, 255, 0.14);
+}
+
 .pf-lang {
   display: flex;
   gap: 8px;
@@ -4996,12 +5012,29 @@ a, button {
 .pf-slip-clickable {
   cursor: pointer;
   user-select: none;
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.pf-slip-clickable:hover {
-  transform: translateY(-2px);
-  filter: drop-shadow(0 24px 22px rgba(26, 34, 56, 0.22));
+@media (hover: hover) and (pointer: fine) {
+  .pf-slip-clickable:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 24px 22px rgba(26, 34, 56, 0.22));
+  }
+}
+
+.pf-slip.is-stamp-impact {
+  animation: pf-slip-thud 220ms cubic-bezier(0.23, 1, 0.32, 1) 110ms both;
+}
+
+@keyframes pf-slip-thud {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(0, 2px, 0) scale(0.996);
+  }
 }
 
 .pf-ag-sync span {
@@ -5038,6 +5071,10 @@ a, button {
 .dark .pf-slip {
   background: #ffffff;
   color: #1a2238;
+}
+
+.pf-slip .pf-mut {
+  color: #5b6478;
 }
 
 .pf-slip.print {
@@ -5095,6 +5132,8 @@ a, button {
 }
 
 .pf-stamp {
+  position: relative;
+  display: inline-block;
   font: 700 15px "Bricolage Grotesque", "Space Grotesk", sans-serif;
   color: #f0480f;
   border: 3px solid #f0480f;
@@ -5102,14 +5141,85 @@ a, button {
   padding: 6px 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transform: rotate(-6deg);
-  animation: pf-stamp 0.35s 0.45s both cubic-bezier(0.2, 1.6, 0.4, 1);
+  transform: rotate(-6deg) scale(1) translate3d(0, 0, 0);
+  opacity: 1;
+  will-change: transform, opacity;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@keyframes pf-stamp {
-  from {
-    transform: rotate(-6deg) scale(2.3);
+.pf-stamp.is-pending {
+  opacity: 0;
+  transform: rotate(-11deg) scale(1.75) translate3d(0, -14px, 0);
+  pointer-events: none;
+}
+
+.pf-stamp.is-stamped {
+  animation: pf-stamp-hit 320ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.pf-stamp.is-stamped::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid #f0480f;
+  pointer-events: none;
+  opacity: 0;
+  animation: pf-ink-halo 300ms cubic-bezier(0.23, 1, 0.32, 1) 165ms forwards;
+}
+
+@keyframes pf-stamp-hit {
+  0% {
     opacity: 0;
+    transform: rotate(-11deg) scale(1.75) translate3d(0, -14px, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-5.4deg) scale(0.94) translate3d(0, 1.5px, 0);
+  }
+  80% {
+    opacity: 1;
+    transform: rotate(-6.3deg) scale(1.02) translate3d(0, -0.5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pf-ink-halo {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-slip.is-stamp-impact {
+    animation: none;
+  }
+  .pf-stamp.is-pending {
+    transform: rotate(-6deg);
+  }
+  .pf-stamp.is-stamped {
+    animation: pf-stamp-fade 180ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  .pf-stamp.is-stamped::after {
+    animation: none;
+    display: none;
+  }
+  @keyframes pf-stamp-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
@@ -6048,8 +6158,8 @@ a, button {
 
 .aca-hero .aca-wrap {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 30px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
   align-items: center;
 }
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHead } from './PageHead';
+import { SampleCallSlip } from './SampleCallSlip';
 import { getServicePageMeta } from '../config/seo';
 import { usePreviewModal } from '../context/PreviewModalContext';
 import type { ServicePageData } from '../data/servicePagesData';
@@ -96,12 +97,6 @@ function formatAudioDuration(seconds: number): string {
   return `[${mins}:${secs < 10 ? '0' : ''}${secs}]`;
 }
 
-const HERO_WAVE_BARS = Array.from({ length: 22 }, (_, i) => ({
-  h: (0.3 + Math.abs(Math.sin(i * 0.8)) * 0.7).toFixed(2),
-  d: (0.45 + ((i * 37) % 100) / 200).toFixed(2) + 's',
-  s: (-((i * 53) % 100) / 100).toFixed(2) + 's',
-}));
-
 const VOICE_NOTE_BARS = VOICE_NOTES.map((_, k) =>
   Array.from({ length: 34 }, (__, i) => ({
     height: `${(25 + Math.abs(Math.sin(i * 0.55 + k)) * 75).toFixed(2)}%`,
@@ -146,7 +141,7 @@ const LAUNCH_STEPS = [
 const FAQS = [
   {
     q: 'How much does an AI calling agent cost in India?',
-    a: 'AI calling agent setup starts from ₹19,999. Phone and AI voice minutes are billed directly by your chosen providers at actual cost, so there is no markup from us.',
+    a: 'WrotX charges a one-time setup fee of ₹15,000. Calls use prepaid credits at ₹6 per minute, so 500 minutes cost ₹3,000 and 1,000 minutes cost ₹6,000.',
     defaultOpen: true,
   },
   {
@@ -174,15 +169,6 @@ const FAQS = [
 export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ page }) => {
   const { openPreviewModal } = usePreviewModal();
   const meta = getServicePageMeta(page);
-
-  // Live call timer inside phone mockup
-  const [callSeconds, setCallSeconds] = useState(12);
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setCallSeconds((prev) => (prev >= 59 ? 0 : prev + 1));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   // Scenarios animated chat playback
   const [activeScenario, setActiveScenario] = useState(0);
@@ -278,7 +264,6 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
     );
 
   const currentScenario = SCENARIOS[activeScenario];
-  const formattedSeconds = `00:${callSeconds < 10 ? '0' : ''}${callSeconds}`;
 
   return (
     <>
@@ -309,7 +294,10 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
               </p>
               <div className="aca-facts">
                 <div>
-                  <b>From ₹19,999</b>starting price
+                  <b>₹15,000</b>one-time setup
+                </div>
+                <div>
+                  <b>₹6</b>per calling minute
                 </div>
                 <div>
                   <b>15–20 days</b>to go live
@@ -320,45 +308,7 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
               </div>
             </div>
 
-            <div className="aca-hp" aria-label="An AI agent answering an incoming call">
-              <div className="aca-rp">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="aca-dev">
-                <div className="aca-nt" />
-                <div className="aca-sc">
-                  <small>Incoming call · answered by AI</small>
-                  <div className="aca-av">AI</div>
-                  <h4>Your Business</h4>
-                  <p>Speaking Hinglish…</p>
-                  <div className="aca-mw" id="mw">
-                    {HERO_WAVE_BARS.map((bar, idx) => (
-                      <i
-                        key={idx}
-                        style={
-                          {
-                            '--h': bar.h,
-                            '--d': bar.d,
-                            '--s': bar.s,
-                          } as React.CSSProperties
-                        }
-                      />
-                    ))}
-                  </div>
-                  <div className="aca-tm">{formattedSeconds}</div>
-                  <div className="aca-bt">
-                    <span className="aca-rd">✕</span>
-                    <span className="aca-gr">✓</span>
-                  </div>
-                </div>
-              </div>
-              <span className="aca-fl aca-f1 aca-dv">नमस्ते</span>
-              <span className="aca-fl aca-f2">Hello!</span>
-              <span className="aca-fl aca-f3">Kaise help karun?</span>
-              <span className="aca-fl aca-f4 aca-dv">बोलिए</span>
-            </div>
+            <SampleCallSlip />
           </div>
         </header>
 
@@ -621,8 +571,8 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
               ))}
             </div>
             <p className="aca-fair">
-              <b>One fair setup price.</b> Phone and AI voice minutes are paid at actual cost to your
-              providers, so you always see where every rupee goes.
+              <b>Simple pricing.</b> ₹15,000 one-time setup, then ₹6 per minute of calling. 1 credit
+              = 1 minute. 500 credits = ₹3,000. 1,000 credits = ₹6,000.
             </p>
           </div>
         </section>
