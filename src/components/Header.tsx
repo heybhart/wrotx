@@ -30,6 +30,28 @@ interface ServiceColumn {
 
 const SERVICE_COLUMNS: ServiceColumn[] = [
   {
+    title: 'AI & Automation',
+    subtitle: 'Voice agents, WhatsApp and bots',
+    icon: Bot,
+    links: [
+      {
+        label: 'AI Voice Calling Agents',
+        href: '/ai-calling-agents',
+        desc: 'Automated phone calling and qualification',
+      },
+      {
+        label: 'AI Agent Development',
+        href: '/ai-agent-development',
+        desc: 'Multi-language AI assistants for operations',
+      },
+      {
+        label: 'WhatsApp Automation',
+        href: '/whatsapp-automation',
+        desc: '24/7 lead routing, follow-ups and alerts',
+      },
+    ],
+  },
+  {
     title: 'Websites & Digital',
     subtitle: 'Business sites, portals and SaaS pages',
     icon: Monitor,
@@ -75,28 +97,6 @@ const SERVICE_COLUMNS: ServiceColumn[] = [
         label: 'Banking & Fintech Solutions',
         href: '/banking-fintech-solutions',
         desc: 'Secure fintech platforms and payment systems',
-      },
-    ],
-  },
-  {
-    title: 'AI & Automation',
-    subtitle: 'Voice agents, WhatsApp and bots',
-    icon: Bot,
-    links: [
-      {
-        label: 'AI Voice Calling Agents',
-        href: '/ai-calling-agents',
-        desc: 'Automated phone calling and qualification',
-      },
-      {
-        label: 'AI Agent Development',
-        href: '/ai-agent-development',
-        desc: 'Multi-language AI assistants for operations',
-      },
-      {
-        label: 'WhatsApp Automation',
-        href: '/whatsapp-automation',
-        desc: '24/7 lead routing, follow-ups and alerts',
       },
     ],
   },
@@ -537,11 +537,11 @@ export const Header: React.FC = () => {
             onMouseLeave={handleServicesLeave}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 text-left relative z-10">
-              {/* Column 1: Websites & e-commerce */}
+              {/* Column 1: AI & Automation */}
               <div className="lg:pr-8 lg:border-r lg:border-slate-900/10 dark:lg:border-white/10 space-y-5">
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#FFF0E6]/90 dark:bg-[#D9480F]/20 text-[#D9480F] dark:text-[#F97316] backdrop-blur-sm border border-[#D9480F]/15 flex items-center justify-center shrink-0 shadow-sm">
-                    <Monitor size={20} strokeWidth={2.2} />
+                    <Bot size={20} strokeWidth={2.2} />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-[15px] sm:text-base text-slate-900 dark:text-white leading-tight">
@@ -574,11 +574,11 @@ export const Header: React.FC = () => {
                 </div>
               </div>
 
-              {/* Column 2: Web apps & AI */}
+              {/* Column 2: Websites & Digital */}
               <div className="lg:px-8 lg:border-r lg:border-slate-900/10 dark:lg:border-white/10 space-y-5">
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#FFF0E6]/90 dark:bg-[#D9480F]/20 text-[#D9480F] dark:text-[#F97316] backdrop-blur-sm border border-[#D9480F]/15 flex items-center justify-center shrink-0 shadow-sm">
-                    <Cpu size={20} strokeWidth={2.2} />
+                    <Monitor size={20} strokeWidth={2.2} />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-[15px] sm:text-base text-slate-900 dark:text-white leading-tight">
@@ -611,11 +611,11 @@ export const Header: React.FC = () => {
                 </div>
               </div>
 
-              {/* Column 3: AI Agents & WhatsApp */}
+              {/* Column 3: Custom Software */}
               <div className="lg:px-8 lg:border-r lg:border-slate-900/10 dark:lg:border-white/10 space-y-5">
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#FFF0E6]/90 dark:bg-[#D9480F]/20 text-[#D9480F] dark:text-[#F97316] backdrop-blur-sm border border-[#D9480F]/15 flex items-center justify-center shrink-0 shadow-sm">
-                    <Bot size={20} strokeWidth={2.2} />
+                    <Cpu size={20} strokeWidth={2.2} />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-[15px] sm:text-base text-slate-900 dark:text-white leading-tight">
@@ -760,6 +760,27 @@ export const Header: React.FC = () => {
             {isMobileServicesOpen && (
               <div className="pl-3 py-1 space-y-1.5 border-l-2 border-[#D9480F]/40 my-1 text-left">
                 <Link
+                  to="/ai-calling-agents"
+                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  AI Voice Calling Agents
+                </Link>
+                <Link
+                  to="/ai-agent-development"
+                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  AI Agent Development
+                </Link>
+                <Link
+                  to="/whatsapp-automation"
+                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  WhatsApp Automation
+                </Link>
+                <Link
                   to="/website-development-mumbai"
                   className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -807,27 +828,6 @@ export const Header: React.FC = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Banking & Fintech Solutions
-                </Link>
-                <Link
-                  to="/ai-calling-agents"
-                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  AI Voice Calling Agents
-                </Link>
-                <Link
-                  to="/ai-agent-development"
-                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  AI Agent Development
-                </Link>
-                <Link
-                  to="/whatsapp-automation"
-                  className="block text-xs py-1 text-slate-600 dark:text-slate-400 hover:text-[#D9480F]"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  WhatsApp Automation
                 </Link>
               </div>
             )}

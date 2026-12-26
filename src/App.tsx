@@ -13,6 +13,7 @@ import { PortfolioPage } from './pages/PortfolioPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
+import { HeroPreviewPage } from './pages/HeroPreviewPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SERVICE_PAGE_LIST } from './data/servicePagesData';
 import { BLOG_POSTS } from './data/blogPostsData';
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/pricing" element={<Navigate to="/portfolio" replace />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/hero-preview" element={<HeroPreviewPage />} />
             <Route path="/blog" element={<BlogPage />} />
             {BLOG_POSTS.map((post) => (
               <Route
