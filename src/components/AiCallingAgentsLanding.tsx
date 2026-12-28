@@ -157,13 +157,14 @@ interface PricingPlan {
   hot?: boolean;
   ctaLabel: string;
   specs: Array<[label: string, value: string]>;
+  extraSpecs: Array<[label: string, value: string]>;
 }
 
 const PRICING_PLANS: PricingPlan[] = [
   {
     name: 'Starter',
     desc: 'Pay as you go, no long-term commitment.',
-    unit: 'onwards, per 1,000-credit recharge',
+    unit: 'Month',
     credits: 1000,
     setupFee: 15000,
     ctaLabel: 'Add credits',
@@ -171,6 +172,8 @@ const PRICING_PLANS: PricingPlan[] = [
       ['One-time setup', '₹15,000'],
       ['Recharge', '1,000 credits'],
       ['Commitment', 'None'],
+    ],
+    extraSpecs: [
       ['Lines', '2'],
       ['Calling number', '1 free'],
       ['Credit validity', '30 days'],
@@ -179,7 +182,7 @@ const PRICING_PLANS: PricingPlan[] = [
   {
     name: 'Growth',
     desc: 'Half the setup fee for regular calling.',
-    unit: 'onwards, per 2,000-credits recharge',
+    unit: 'Month',
     credits: 2000,
     setupFee: 7500,
     stamp: 'RECOMMENDED',
@@ -189,6 +192,8 @@ const PRICING_PLANS: PricingPlan[] = [
       ['One-time setup', '₹7,500'],
       ['Recharge', '2,000 credits'],
       ['Commitment', '6 months'],
+    ],
+    extraSpecs: [
       ['Lines', '2'],
       ['Calling number', '1 free'],
       ['Credit validity', '6-month term'],
@@ -197,7 +202,7 @@ const PRICING_PLANS: PricingPlan[] = [
   {
     name: 'Scale',
     desc: 'For high-volume calling teams.',
-    unit: 'onwards, per month',
+    unit: 'Month',
     credits: 5000,
     setupFee: 0,
     stamp: 'FREE SETUP',
@@ -206,6 +211,8 @@ const PRICING_PLANS: PricingPlan[] = [
       ['One-time setup', '₹0'],
       ['Recharge', '5,000 / month'],
       ['Commitment', '6 months'],
+    ],
+    extraSpecs: [
       ['Lines', '2'],
       ['Calling number', '1 free'],
       ['Credit validity', '6-month term'],
@@ -220,11 +227,28 @@ const PRICING_PLANS: PricingPlan[] = [
       ['One-time setup', 'Custom'],
       ['Recharge', 'Custom'],
       ['Commitment', 'Custom'],
+    ],
+    extraSpecs: [
       ['Lines', '10+'],
       ['Calling number', 'Included'],
       ['Credit validity', 'Custom'],
     ],
   },
+];
+
+const COMPARISON_ROWS: Array<{
+  label: string;
+  values: [string, string, string, string];
+  highlightIdx?: number;
+}> = [
+  { label: 'Monthly credits', values: ['1,000', '2,000', '5,000', 'Custom'] },
+  { label: 'Signature voice', values: ['₹6 / min', '₹6 / min', '₹6 / min', 'Custom'] },
+  { label: 'Premium voice', values: ['₹7 / min', '₹7 / min', '₹7 / min', 'Custom'] },
+  { label: 'One-time setup', values: ['₹15,000', '₹7,500', 'Free', 'Custom'], highlightIdx: 2 },
+  { label: 'Commitment', values: ['None', '6 months', '6 months', 'Custom'] },
+  { label: 'Calling lines', values: ['2', '2', '2', '10+'] },
+  { label: 'Calling number', values: ['1 free', '1 free', '1 free', 'Included'] },
+  { label: 'Credit validity', values: ['30 days', '6-month term', '6-month term', 'Custom'] },
 ];
 
 const FAQS = [
@@ -266,6 +290,12 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
     Growth: 'signature',
     Scale: 'signature',
     Enterprise: 'signature',
+  });
+  const [expandedPlans, setExpandedPlans] = useState<Record<PlanCardId, boolean>>({
+    Starter: false,
+    Growth: false,
+    Scale: false,
+    Enterprise: false,
   });
   const meta = getServicePageMeta(page);
 
@@ -700,6 +730,8 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                 const isCustomPlan = plan.credits === undefined || plan.setupFee === undefined;
                 const creditsTotal = !isCustomPlan ? plan.credits! * rate : null;
                 const grandTotal = !isCustomPlan ? creditsTotal! + plan.setupFee! : null;
+                const isExpanded = expandedPlans[plan.name];
+                const extraId = `plan-extra-${plan.name.toLowerCase()}`;
 
                 return (
                   <section
@@ -708,58 +740,92 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                   >
                     <div className="aca-plan-slip">
                       {plan.stamp && <span className="aca-plan-stamp">{plan.stamp}</span>}
-                      <h3>{plan.name}</h3>
-                      <p className="aca-plan-desc">{plan.desc}</p>
-                      <div className="aca-plan-price">
-                        {creditsTotal !== null ? formatInr(creditsTotal) : 'Custom'}
-                        {!isCustomPlan && plan.setupFee! > 0 && (
-                          <span className="aca-plan-setup-tag"> + setup</span>
-                        )}
-                        <small>{plan.unit}</small>
+                      <div className="aca-plan-head">
+                        <h3>{plan.name}</h3>
+                        <p className="aca-plan-desc">{plan.desc}</p>
                       </div>
-                      <dl>
-                        <div className="aca-voice-group" role="group" aria-label={`${plan.name} voice options`}>
-                          {(['signature', 'premium'] as const).map((tier) => {
-                            const selected = voice === tier;
-                            const label = tier === 'signature' ? 'Signature voice' : 'Premium voice';
-                            const tierPrice = isCustomPlan ? 'Custom' : `₹${VOICE_RATES[tier]} / min`;
-                            return (
-                              <button
-                                key={tier}
-                                type="button"
-                                aria-pressed={selected}
-                                onClick={() =>
-                                  setPlanVoices((prev) => ({ ...prev, [plan.name]: tier }))
-                                }
-                                className={`aca-voice-opt ${selected ? 'is-selected' : ''}`}
-                              >
-                                <span className="aca-voice-name">
-                                  <i className="aca-voice-dot" aria-hidden="true" />
-                                  {label}
-                                </span>
-                                <b>{tierPrice}</b>
-                              </button>
-                            );
-                          })}
+                      <div className="aca-plan-price-block">
+                        <div className="aca-plan-price">
+                          {!isCustomPlan ? `${plan.credits!.toLocaleString('en-IN')} credits /` : 'Custom'}
+                          <small>{plan.unit}</small>
                         </div>
+                      </div>
+                      <div className="aca-voice-box" role="group" aria-label={`${plan.name} voice options`}>
+                        <div className="aca-voice-title">
+                          {isCustomPlan ? 'Voice pricing' : 'Choose your voice'}
+                        </div>
+                        {(['signature', 'premium'] as const).map((tier) => {
+                          const selected = voice === tier;
+                          const label = tier === 'signature' ? 'Signature voice' : 'Premium voice';
+                          const tierPrice = isCustomPlan ? 'Custom' : `₹${VOICE_RATES[tier]} / min`;
+                          return (
+                            <button
+                              key={tier}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() =>
+                                setPlanVoices((prev) => ({ ...prev, [plan.name]: tier }))
+                              }
+                              className={`aca-voice-opt ${selected ? 'is-selected' : ''}`}
+                            >
+                              <span className="aca-voice-name">
+                                <i className="aca-voice-dot" aria-hidden="true" />
+                                {label}
+                              </span>
+                              <b>{tierPrice}</b>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <dl className="aca-details">
                         {plan.specs.map(([label, value]) => (
                           <div key={label} className="aca-plan-row">
                             <dt>{label}</dt>
                             <dd>{value}</dd>
                           </div>
                         ))}
-                        <div className="aca-plan-row aca-plan-total">
-                          <dt>
-                            Total
-                            {creditsTotal !== null && plan.setupFee !== undefined && (
-                              <small>
-                                {formatInr(creditsTotal)} + {formatInr(plan.setupFee)} setup
-                              </small>
-                            )}
-                          </dt>
-                          <dd>{grandTotal !== null ? formatInr(grandTotal) : 'Custom'}</dd>
-                        </div>
                       </dl>
+                      {isExpanded && (
+                        <dl id={extraId} className="aca-details aca-extra">
+                          {plan.extraSpecs.map(([label, value]) => (
+                            <div key={label} className="aca-plan-row">
+                              <dt>{label}</dt>
+                              <dd>{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                      <button
+                        type="button"
+                        className="aca-more-toggle"
+                        aria-expanded={isExpanded}
+                        aria-controls={extraId}
+                        onClick={() =>
+                          setExpandedPlans((prev) => ({ ...prev, [plan.name]: !prev[plan.name] }))
+                        }
+                      >
+                        <span>{isExpanded ? 'View less details' : 'View more details'}</span>
+                        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path
+                            d="m3 6 5 5 5-5"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                      <div className="aca-plan-total">
+                        <div className="aca-total-label">
+                          Total
+                          <small>
+                            {creditsTotal !== null && plan.setupFee !== undefined
+                              ? `${formatInr(creditsTotal)} + ${formatInr(plan.setupFee)} setup`
+                              : 'Tailored to your requirements'}
+                          </small>
+                        </div>
+                        <strong>{grandTotal !== null ? formatInr(grandTotal) : 'Custom'}</strong>
+                      </div>
                       <button
                         type="button"
                         className="aca-plan-btn"
@@ -772,6 +838,43 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                 );
               })}
             </div>
+
+            <section className="aca-comparison" id="compare">
+              <div className="aca-comparison-head">
+                <div>
+                  <h3>Compare plan details</h3>
+                  <p>See what&apos;s included across every plan.</p>
+                </div>
+              </div>
+              <div className="aca-comparison-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Plan details</th>
+                      <th>Starter</th>
+                      <th>Growth</th>
+                      <th>Scale</th>
+                      <th>Enterprise</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPARISON_ROWS.map((row) => (
+                      <tr key={row.label}>
+                        <td>{row.label}</td>
+                        {row.values.map((val, idx) => (
+                          <td
+                            key={idx}
+                            className={row.highlightIdx === idx ? 'aca-compare-hl' : undefined}
+                          >
+                            {val}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
 
             <div className="aca-plan-custom">
               <div>

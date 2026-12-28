@@ -7314,7 +7314,7 @@ button {
 
 .aca-plan-price {
   font-family: "Bricolage Grotesque", "Figtree", sans-serif;
-  font-size: 32px;
+  font-size: clamp(22px, 2.15vw, 27px);
   font-weight: 800;
   line-height: 1.1;
   margin-top: 10px;
@@ -7332,14 +7332,7 @@ button {
   margin-top: 2px;
 }
 
-.aca-plan-setup-tag {
-  font: 700 15px "Figtree", sans-serif;
-  color: #4d6370;
-  white-space: nowrap;
-}
-
-.dark .aca-plan-price small,
-.dark .aca-plan-setup-tag {
+.dark .aca-plan-price small {
   color: #94a3b8;
 }
 
@@ -7360,29 +7353,43 @@ button {
   color: #fb923c;
 }
 
-.aca-plan-slip dl {
-  margin: 12px 0 14px;
-  font-size: 13px;
-  line-height: 1.25;
-  border-top: 2px dashed #d5dee3;
-  padding-top: 8px;
+.aca-plan-head {
+  min-height: 70px;
 }
 
-.dark .aca-plan-slip dl {
-  border-top-color: rgba(255, 255, 255, 0.14);
-}
-
-.aca-voice-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-bottom: 7px;
-  margin-bottom: 2px;
+.aca-plan-price-block {
+  padding: 12px 0 14px;
   border-bottom: 1px dashed #d5dee3;
 }
 
-.dark .aca-voice-group {
+.dark .aca-plan-price-block {
   border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.aca-plan-price-block .aca-plan-price {
+  margin-top: 0;
+}
+
+.aca-voice-box {
+  padding: 13px 0 13px;
+  border-bottom: 1px dashed #d5dee3;
+}
+
+.dark .aca-voice-box {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.aca-voice-title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #66777b;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.dark .aca-voice-title {
+  color: #94a3b8;
 }
 
 .aca-voice-opt {
@@ -7391,35 +7398,36 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 9px;
+  padding: 8px 10px;
+  margin-top: 6px;
   border-radius: 9px;
-  border: 1.5px solid rgba(15, 118, 110, 0.28);
-  background: rgba(20, 184, 166, 0.08);
+  border: 1px solid #dcece7;
+  background: #f4faf8;
   color: #0b232f;
   font: 600 12.5px/1.2 "Figtree", sans-serif;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
 .aca-voice-opt:hover {
-  border-color: #0f766e;
-  background: rgba(20, 184, 166, 0.15);
+  border-color: #087f75;
+  background: #e9f6f3;
 }
 
 .aca-voice-opt.is-selected {
-  border-color: #0f766e;
-  background: #e1f6f3;
-  box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.15);
+  border-color: #087f75;
+  background: #dff3ee;
+  box-shadow: inset 0 0 0 1px rgba(8, 127, 117, 0.14);
 }
 
 .aca-plan-hot .aca-voice-opt {
-  border-color: rgba(217, 119, 6, 0.35);
+  border-color: rgba(217, 119, 6, 0.3);
   background: rgba(255, 184, 0, 0.12);
 }
 
 .aca-plan-hot .aca-voice-opt:hover {
   border-color: #b45309;
-  background: rgba(255, 184, 0, 0.22);
+  background: rgba(255, 184, 0, 0.2);
 }
 
 .aca-plan-hot .aca-voice-opt.is-selected {
@@ -7428,24 +7436,24 @@ button {
 }
 
 .dark .aca-voice-opt {
-  border-color: rgba(45, 212, 191, 0.3);
-  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(45, 212, 191, 0.28);
+  background: rgba(20, 184, 166, 0.08);
   color: #f1f5f9;
 }
 
 .dark .aca-voice-opt.is-selected {
   border-color: #2dd4bf;
-  background: rgba(20, 184, 166, 0.24);
+  background: rgba(20, 184, 166, 0.22);
 }
 
 .dark .aca-plan-hot .aca-voice-opt {
-  border-color: rgba(255, 184, 0, 0.35);
-  background: rgba(255, 184, 0, 0.1);
+  border-color: rgba(255, 184, 0, 0.3);
+  background: rgba(255, 184, 0, 0.08);
 }
 
 .dark .aca-plan-hot .aca-voice-opt.is-selected {
   border-color: #ffb800;
-  background: rgba(255, 184, 0, 0.26);
+  background: rgba(255, 184, 0, 0.24);
 }
 
 .aca-voice-name {
@@ -7455,16 +7463,16 @@ button {
 }
 
 .aca-voice-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 99px;
-  border: 2px solid #0f766e;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #087f75;
   background: transparent;
   flex-shrink: 0;
 }
 
 .aca-voice-opt.is-selected .aca-voice-dot {
-  background: #0f766e;
+  background: #087f75;
 }
 
 .aca-plan-hot .aca-voice-dot {
@@ -7493,6 +7501,18 @@ button {
 
 .aca-voice-opt b {
   font-weight: 800;
+  white-space: nowrap;
+}
+
+.aca-details {
+  margin: 0;
+  padding: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.aca-extra {
+  padding-top: 2px;
 }
 
 .aca-plan-row {
@@ -7500,50 +7520,99 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 5.5px 0;
+  padding: 7px 0;
   border-bottom: 1px solid #edf1f3;
+}
+
+.aca-extra .aca-plan-row:last-child {
+  border-bottom: 0;
 }
 
 .dark .aca-plan-row {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-.aca-plan-total {
-  border-top: 2px dashed #d5dee3;
-  border-bottom: 0;
-  margin-top: 4px;
-  padding: 8px 0 2px;
-}
-
-.dark .aca-plan-total {
-  border-top-color: rgba(255, 255, 255, 0.16);
-}
-
-.aca-plan-total dt {
-  font-weight: 700;
-  color: #0b232f;
-}
-
-.dark .aca-plan-total dt {
-  color: #f8fafc;
-}
-
-.aca-plan-total dt small {
-  display: block;
-  font-weight: 500;
-  font-size: 11px;
+.aca-plan-row dt {
   color: #4d6370;
-  margin-top: 1px;
 }
 
-.dark .aca-plan-total dt small {
+.dark .aca-plan-row dt {
   color: #94a3b8;
 }
 
-.aca-plan-total dd {
+.aca-plan-row dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  color: #0b232f;
+}
+
+.dark .aca-plan-row dd {
+  color: #f8fafc;
+}
+
+.aca-more-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #087f75;
+  font: 700 12px "Figtree", sans-serif;
+  padding: 11px 0 0;
+  cursor: pointer;
+}
+
+.dark .aca-more-toggle {
+  color: #2dd4bf;
+}
+
+.aca-more-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.aca-more-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.aca-plan-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 0 12px;
+  margin-top: auto;
+}
+
+.aca-total-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4d6370;
+}
+
+.dark .aca-total-label {
+  color: #94a3b8;
+}
+
+.aca-total-label small {
+  display: block;
+  font-weight: 500;
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+
+.aca-plan-total strong {
   font-family: "Bricolage Grotesque", "Figtree", sans-serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0b232f;
+}
+
+.dark .aca-plan-total strong {
+  color: #f8fafc;
 }
 
 .aca-plan-slip dt {
@@ -7566,7 +7635,7 @@ button {
 }
 
 .aca-plan-btn {
-  margin-top: auto;
+  margin-top: 0;
   height: 42px;
   border: 0;
   border-radius: 99px;
@@ -7650,6 +7719,107 @@ button {
 .aca-plan-custom-btn:hover {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #d89400;
+}
+
+.aca-comparison {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 18px;
+  padding: 23px 24px;
+}
+
+.dark .aca-comparison {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.aca-comparison-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.aca-page .aca-comparison h3 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0b232f;
+}
+
+.dark .aca-page .aca-comparison h3 {
+  color: #f8fafc;
+}
+
+.aca-comparison p {
+  margin: 4px 0 0;
+  color: #66777b;
+  font-size: 13px;
+}
+
+.dark .aca-comparison p {
+  color: #94a3b8;
+}
+
+.aca-comparison-scroll {
+  overflow-x: auto;
+}
+
+.aca-comparison table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  margin-top: 18px;
+  font-size: 12.5px;
+}
+
+.aca-comparison th,
+.aca-comparison td {
+  padding: 11px 12px;
+  border-top: 1px solid #e4ece9;
+  text-align: left;
+}
+
+.dark .aca-comparison th,
+.dark .aca-comparison td {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.aca-comparison th {
+  color: #66777b;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.dark .aca-comparison th {
+  color: #94a3b8;
+}
+
+.aca-comparison td:not(:first-child),
+.aca-comparison th:not(:first-child) {
+  text-align: center;
+}
+
+.aca-comparison td:first-child {
+  font-weight: 700;
+}
+
+.aca-comparison .aca-compare-hl {
+  color: #087f75;
+  font-weight: 800;
+}
+
+.dark .aca-comparison .aca-compare-hl {
+  color: #2dd4bf;
+}
+
+@media (max-width: 620px) {
+  .aca-comparison {
+    padding: 18px 14px;
+  }
 }
 
 .aca-plan-meta {

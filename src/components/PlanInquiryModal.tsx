@@ -104,8 +104,8 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
       totalAmount !== null ? `Total (with setup): ${formatInr(totalAmount)}` : null,
       `Name: ${name.trim()}`,
       `WhatsApp: ${whatsapp.trim()}`,
-      `Business name: ${businessName.trim()}`,
-      `Business type: ${businessType.trim()}`,
+      businessName.trim() ? `Business name: ${businessName.trim()}` : null,
+      businessType.trim() ? `Business type: ${businessType.trim()}` : null,
       website.trim() ? `Website: ${website.trim()}` : null,
       showLines && linesNeeded.trim() ? `Lines needed: ${linesNeeded.trim()}` : null,
       isCustom && monthlyMinutes.trim() ? `Monthly minutes: ${monthlyMinutes.trim()}` : null,
@@ -119,8 +119,8 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !whatsapp.trim() || !businessName.trim() || !businessType.trim()) {
-      setErrorMessage('Please fill in your name, WhatsApp number, business name and business type.');
+    if (!name.trim() || !whatsapp.trim()) {
+      setErrorMessage('Please enter your name and WhatsApp number.');
       return;
     }
 
@@ -134,8 +134,8 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
       totalAmount !== null && planMeta.setupFee !== undefined
         ? `Total (with ${formatInr(planMeta.setupFee)} setup): ${formatInr(totalAmount)}`
         : null,
-      `Business Name: ${businessName.trim()}`,
-      `Business Type: ${businessType.trim()}`,
+      `Business Name: ${businessName.trim() || 'Not provided'}`,
+      `Business Type: ${businessType.trim() || 'Not provided'}`,
       `Website: ${website.trim() || 'Not provided'}`,
       showLines ? `Lines Needed: ${linesNeeded.trim() || 'Not specified'}` : null,
       isCustom ? `Monthly Minutes: ${monthlyMinutes.trim() || 'Not specified'}` : null,
@@ -335,12 +335,11 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="plan-business-name" className={labelClass}>
-                  Business name *
+                  Business name
                 </label>
                 <input
                   id="plan-business-name"
                   type="text"
-                  required
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="e.g. Zenith Dental"
@@ -349,12 +348,11 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
               </div>
               <div>
                 <label htmlFor="plan-business-type" className={labelClass}>
-                  Business type *
+                  Business type
                 </label>
                 <input
                   id="plan-business-type"
                   type="text"
-                  required
                   value={businessType}
                   onChange={(e) => setBusinessType(e.target.value)}
                   placeholder="e.g. Clinic, Real estate, Travel"
@@ -365,7 +363,7 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
 
             <div>
               <label htmlFor="plan-website" className={labelClass}>
-                Website <span className="font-normal text-slate-400">(optional)</span>
+                Website
               </label>
               <input
                 id="plan-website"
@@ -382,12 +380,11 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
                 {isCustom && (
                   <div>
                     <label htmlFor="plan-minutes" className={labelClass}>
-                      Monthly minutes *
+                      Monthly minutes
                     </label>
                     <input
                       id="plan-minutes"
                       type="text"
-                      required
                       value={monthlyMinutes}
                       onChange={(e) => setMonthlyMinutes(e.target.value)}
                       placeholder="e.g. 4,000 mins / month"
@@ -398,12 +395,11 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
                 {showLines && (
                   <div>
                     <label htmlFor="plan-lines" className={labelClass}>
-                      Lines needed *
+                      Lines needed
                     </label>
                     <input
                       id="plan-lines"
                       type="text"
-                      required
                       value={linesNeeded}
                       onChange={(e) => setLinesNeeded(e.target.value)}
                       placeholder={isEnterprise ? 'e.g. 10+ concurrent lines' : 'e.g. 4 concurrent lines'}
@@ -417,12 +413,11 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
             {isCustom && (
               <div>
                 <label htmlFor="plan-needs" className={labelClass}>
-                  What do you need? *
+                  What do you need?
                 </label>
                 <textarea
                   id="plan-needs"
                   rows={2}
-                  required
                   value={whatNeeded}
                   onChange={(e) => setWhatNeeded(e.target.value)}
                   placeholder="Languages, inbound/outbound calls, CRM or WhatsApp sync..."
