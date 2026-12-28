@@ -1,6 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHead } from './PageHead';
+import {
+  PlanInquiryModal,
+  VOICE_RATES,
+  formatInr,
+  type AiPlanId,
+  type VoiceTier,
+} from './PlanInquiryModal';
 import { SampleCallSlip } from './SampleCallSlip';
 import { getServicePageMeta } from '../config/seo';
 import { usePreviewModal } from '../context/PreviewModalContext';
@@ -138,6 +145,88 @@ const LAUNCH_STEPS = [
   },
 ];
 
+type PlanCardId = Exclude<AiPlanId, 'Custom'>;
+
+interface PricingPlan {
+  name: PlanCardId;
+  desc: string;
+  unit: string;
+  credits?: number;
+  setupFee?: number;
+  stamp?: string;
+  hot?: boolean;
+  ctaLabel: string;
+  specs: Array<[label: string, value: string]>;
+}
+
+const PRICING_PLANS: PricingPlan[] = [
+  {
+    name: 'Starter',
+    desc: 'Pay as you go, no long-term commitment.',
+    unit: 'onwards, per 1,000-credit recharge',
+    credits: 1000,
+    setupFee: 15000,
+    ctaLabel: 'Add credits',
+    specs: [
+      ['One-time setup', '₹15,000'],
+      ['Recharge', '1,000 credits'],
+      ['Commitment', 'None'],
+      ['Lines', '2'],
+      ['Calling number', '1 free'],
+      ['Credit validity', '30 days'],
+    ],
+  },
+  {
+    name: 'Growth',
+    desc: 'Half the setup fee for regular calling.',
+    unit: 'onwards, per 2,000-credits recharge',
+    credits: 2000,
+    setupFee: 7500,
+    stamp: 'RECOMMENDED',
+    hot: true,
+    ctaLabel: 'Start Growth',
+    specs: [
+      ['One-time setup', '₹7,500'],
+      ['Recharge', '2,000 credits'],
+      ['Commitment', '6 months'],
+      ['Lines', '2'],
+      ['Calling number', '1 free'],
+      ['Credit validity', '6-month term'],
+    ],
+  },
+  {
+    name: 'Scale',
+    desc: 'For high-volume calling teams.',
+    unit: 'onwards, per month',
+    credits: 5000,
+    setupFee: 0,
+    stamp: 'FREE SETUP',
+    ctaLabel: 'Start Scale',
+    specs: [
+      ['One-time setup', '₹0'],
+      ['Recharge', '5,000 / month'],
+      ['Commitment', '6 months'],
+      ['Lines', '2'],
+      ['Calling number', '1 free'],
+      ['Credit validity', '6-month term'],
+    ],
+  },
+  {
+    name: 'Enterprise',
+    desc: 'For teams that need 10+ lines.',
+    unit: 'priced around your volume',
+    ctaLabel: 'Contact sales',
+    specs: [
+      ['One-time setup', 'Custom'],
+      ['Recharge', 'Custom'],
+      ['Commitment', 'Custom'],
+      ['Lines', '10+'],
+      ['Calling number', 'Included'],
+      ['Credit validity', 'Custom'],
+    ],
+  },
+];
+
 const FAQS = [
   {
     q: 'How much does an AI calling agent cost in India?',
@@ -168,6 +257,16 @@ const FAQS = [
 
 export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ page }) => {
   const { openPreviewModal } = usePreviewModal();
+  const [activePlanModal, setActivePlanModal] = useState<{
+    plan: AiPlanId;
+    voice: VoiceTier;
+  } | null>(null);
+  const [planVoices, setPlanVoices] = useState<Record<PlanCardId, VoiceTier>>({
+    Starter: 'signature',
+    Growth: 'signature',
+    Scale: 'signature',
+    Enterprise: 'signature',
+  });
   const meta = getServicePageMeta(page);
 
   // Scenarios animated chat playback
@@ -283,7 +382,7 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                 Answer every inbound call and follow up on leads in seconds. Natural Hindi, Hinglish
                 and Indian English voice agents that never get tired, busy or put anyone on hold.
               </p>
-              <p style={{ marginTop: '30px' }}>
+              <div className="aca-hero-actions">
                 <button
                   type="button"
                   className="aca-btn"
@@ -291,7 +390,17 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                 >
                   Request live demo
                 </button>
-              </p>
+                <a
+                  href="#plans"
+                  className="aca-btn-sec"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  View plans
+                </a>
+              </div>
               <div className="aca-facts">
                 <div>
                   <b>₹15,000</b>one-time setup
@@ -570,14 +679,135 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                 </div>
               ))}
             </div>
-            <p className="aca-fair">
-              <b>Simple pricing.</b> ₹15,000 one-time setup, then ₹6 per minute of calling. 1 credit
-              = 1 minute. 500 credits = ₹3,000. 1,000 credits = ₹6,000.
+          </div>
+        </section>
+
+        <section id="plans" className="aca-plans">
+          <div className="aca-plans-inner">
+            <header>
+              <h2 className="aca-plans-title">
+                Plans for every <span>calling volume</span>
+              </h2>
+              <p className="aca-plans-sub">
+                AI voice calling that never asks for a chai break. 1 credit = 1 minute of calling.
+              </p>
+            </header>
+
+            <div className="aca-plans-grid">
+              {PRICING_PLANS.map((plan) => {
+                const voice = planVoices[plan.name];
+                const rate = VOICE_RATES[voice];
+                const isCustomPlan = plan.credits === undefined || plan.setupFee === undefined;
+                const creditsTotal = !isCustomPlan ? plan.credits! * rate : null;
+                const grandTotal = !isCustomPlan ? creditsTotal! + plan.setupFee! : null;
+
+                return (
+                  <section
+                    key={plan.name}
+                    className={`aca-plan-wrap ${plan.hot ? 'aca-plan-hot' : ''}`}
+                  >
+                    <div className="aca-plan-slip">
+                      {plan.stamp && <span className="aca-plan-stamp">{plan.stamp}</span>}
+                      <h3>{plan.name}</h3>
+                      <p className="aca-plan-desc">{plan.desc}</p>
+                      <div className="aca-plan-price">
+                        {creditsTotal !== null ? formatInr(creditsTotal) : 'Custom'}
+                        {!isCustomPlan && plan.setupFee! > 0 && (
+                          <span className="aca-plan-setup-tag"> + setup</span>
+                        )}
+                        <small>{plan.unit}</small>
+                      </div>
+                      <dl>
+                        <div className="aca-voice-group" role="group" aria-label={`${plan.name} voice options`}>
+                          {(['signature', 'premium'] as const).map((tier) => {
+                            const selected = voice === tier;
+                            const label = tier === 'signature' ? 'Signature voice' : 'Premium voice';
+                            const tierPrice = isCustomPlan ? 'Custom' : `₹${VOICE_RATES[tier]} / min`;
+                            return (
+                              <button
+                                key={tier}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() =>
+                                  setPlanVoices((prev) => ({ ...prev, [plan.name]: tier }))
+                                }
+                                className={`aca-voice-opt ${selected ? 'is-selected' : ''}`}
+                              >
+                                <span className="aca-voice-name">
+                                  <i className="aca-voice-dot" aria-hidden="true" />
+                                  {label}
+                                </span>
+                                <b>{tierPrice}</b>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {plan.specs.map(([label, value]) => (
+                          <div key={label} className="aca-plan-row">
+                            <dt>{label}</dt>
+                            <dd>{value}</dd>
+                          </div>
+                        ))}
+                        <div className="aca-plan-row aca-plan-total">
+                          <dt>
+                            Total
+                            {creditsTotal !== null && plan.setupFee !== undefined && (
+                              <small>
+                                {formatInr(creditsTotal)} + {formatInr(plan.setupFee)} setup
+                              </small>
+                            )}
+                          </dt>
+                          <dd>{grandTotal !== null ? formatInr(grandTotal) : 'Custom'}</dd>
+                        </div>
+                      </dl>
+                      <button
+                        type="button"
+                        className="aca-plan-btn"
+                        onClick={() => setActivePlanModal({ plan: plan.name, voice })}
+                      >
+                        {plan.ctaLabel}
+                      </button>
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+
+            <div className="aca-plan-custom">
+              <div>
+                <div className="aca-plan-custom-title">Need a plan stitched to your size?</div>
+                <div className="aca-plan-custom-sub">
+                  Tell us your call volume, lines and budget. We’ll customise any plan.
+                </div>
+              </div>
+              <button
+                type="button"
+                className="aca-plan-custom-btn"
+                onClick={() => setActivePlanModal({ plan: 'Custom', voice: 'signature' })}
+              >
+                Customise my plan
+              </button>
+            </div>
+
+            <div className="aca-plan-meta">
+              <span>15–20 days to go live</span>
+              <span>60 days free support</span>
+              <span>₹500 / month per extra line</span>
+            </div>
+
+            <p className="aca-plan-note">
+              Prices are before GST. Starter credits are valid for 30 days, and unused credits carry
+              forward when you recharge on time. Growth and Scale credits carry forward month to
+              month and expire at the end of the 6-month term; a monthly recharge is mandatory. On
+              all three plans, a missed due date gets a 7-day grace period, then calling pauses. If
+              still unpaid 21 days later, the free number is disconnected, and Starter credits
+              expire. Leaving Growth or Scale before 6 months means paying the waived setup fee for
+              the remaining months.
             </p>
           </div>
         </section>
 
-        <section className="aca-section" style={{ paddingTop: 0 }}>
+        <section className="aca-section" style={{ paddingTop: '56px' }}>
           <div className="aca-wrap">
             <div className="aca-cta" id="demo">
               <span className="aca-pill aca-cta-pill">Free live demo</span>
@@ -660,6 +890,13 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
           </div>
         </section>
       </div>
+
+      <PlanInquiryModal
+        isOpen={activePlanModal !== null}
+        initialPlan={activePlanModal?.plan ?? 'Starter'}
+        initialVoice={activePlanModal?.voice ?? 'signature'}
+        onClose={() => setActivePlanModal(null)}
+      />
     </>
   );
 };
