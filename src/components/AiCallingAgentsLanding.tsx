@@ -119,7 +119,6 @@ const INCLUDED_CHIPS = [
   'Strict rules on your prices & policies',
   'Books into your calendar & customer list',
   'Full testing before launch',
-  '60 days free support',
 ];
 
 const LAUNCH_STEPS = [
@@ -267,7 +266,7 @@ const FAQS = [
   },
   {
     q: 'How long does setup take?',
-    a: 'Most voice agents are tested and live within 15 to 20 days, with 60 days of free support after launch.',
+    a: 'Most voice agents are tested and live within 15 to 20 days.',
   },
   {
     q: 'Can it work with my existing business phone number?',
@@ -440,9 +439,6 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                 </div>
                 <div>
                   <b>15–20 days</b>to go live
-                </div>
-                <div>
-                  <b>60 days</b>free support
                 </div>
               </div>
             </div>
@@ -894,7 +890,6 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
 
             <div className="aca-plan-meta">
               <span>15–20 days to go live</span>
-              <span>60 days free support</span>
               <span>₹500 / month per extra line</span>
             </div>
 
