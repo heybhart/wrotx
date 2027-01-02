@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHead } from './PageHead';
 import {
+  PLAN_DETAILS,
   PlanInquiryModal,
-  VOICE_RATES,
   formatInr,
+  getPlanVoiceRates,
   type AiPlanId,
   type VoiceTier,
 } from './PlanInquiryModal';
@@ -182,14 +183,14 @@ const PRICING_PLANS: PricingPlan[] = [
     name: 'Growth',
     desc: 'Half the setup fee for regular calling.',
     unit: 'Month',
-    credits: 2000,
-    setupFee: 7500,
+    credits: PLAN_DETAILS.Growth.credits,
+    setupFee: PLAN_DETAILS.Growth.setupFee,
     stamp: 'RECOMMENDED',
     hot: true,
     ctaLabel: 'Start Growth',
     specs: [
       ['One-time setup', '₹7,500'],
-      ['Recharge', '2,000 credits'],
+      ['Recharge', '4,000 credits'],
       ['Commitment', '6 months'],
     ],
     extraSpecs: [
@@ -202,13 +203,13 @@ const PRICING_PLANS: PricingPlan[] = [
     name: 'Scale',
     desc: 'For high-volume calling teams.',
     unit: 'Month',
-    credits: 5000,
-    setupFee: 0,
+    credits: PLAN_DETAILS.Scale.credits,
+    setupFee: PLAN_DETAILS.Scale.setupFee,
     stamp: 'FREE SETUP',
     ctaLabel: 'Start Scale',
     specs: [
       ['One-time setup', '₹0'],
-      ['Recharge', '5,000 / month'],
+      ['Recharge', '10,000 / month'],
       ['Commitment', '6 months'],
     ],
     extraSpecs: [
@@ -240,9 +241,9 @@ const COMPARISON_ROWS: Array<{
   values: [string, string, string, string];
   highlightIdx?: number;
 }> = [
-  { label: 'Monthly credits', values: ['1,000', '2,000', '5,000', 'Custom'] },
-  { label: 'Signature voice', values: ['₹6 / min', '₹6 / min', '₹6 / min', 'Custom'] },
-  { label: 'Premium voice', values: ['₹7 / min', '₹7 / min', '₹7 / min', 'Custom'] },
+  { label: 'Monthly credits', values: ['1,000', '4,000', '10,000', 'Custom'] },
+  { label: 'Signature voice', values: ['₹6 / min', '₹6 / min', '₹5.5 / min', 'Custom'] },
+  { label: 'Premium voice', values: ['₹7 / min', '₹7 / min', '₹6.5 / min', 'Custom'] },
   { label: 'One-time setup', values: ['₹15,000', '₹7,500', 'Free', 'Custom'], highlightIdx: 2 },
   { label: 'Commitment', values: ['None', '6 months', '6 months', 'Custom'] },
   { label: 'Calling lines', values: ['2', '2', '2', '10+'] },
@@ -722,7 +723,8 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
             <div className="aca-plans-grid">
               {PRICING_PLANS.map((plan) => {
                 const voice = planVoices[plan.name];
-                const rate = VOICE_RATES[voice];
+                const planRates = getPlanVoiceRates(plan.name);
+                const rate = planRates[voice];
                 const isCustomPlan = plan.credits === undefined || plan.setupFee === undefined;
                 const creditsTotal = !isCustomPlan ? plan.credits! * rate : null;
                 const grandTotal = !isCustomPlan ? creditsTotal! + plan.setupFee! : null;
@@ -753,7 +755,7 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                         {(['signature', 'premium'] as const).map((tier) => {
                           const selected = voice === tier;
                           const label = tier === 'signature' ? 'Signature voice' : 'Premium voice';
-                          const tierPrice = isCustomPlan ? 'Custom' : `₹${VOICE_RATES[tier]} / min`;
+                          const tierPrice = isCustomPlan ? 'Custom' : `₹${planRates[tier]} / min`;
                           return (
                             <button
                               key={tier}

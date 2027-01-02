@@ -6,7 +6,7 @@ import { SITE_CONFIG } from '../config/site';
 export type AiPlanId = 'Starter' | 'Growth' | 'Scale' | 'Enterprise' | 'Custom';
 export type VoiceTier = 'signature' | 'premium';
 
-export const VOICE_RATES: Record<VoiceTier, number> = {
+export const DEFAULT_VOICE_RATES: Record<VoiceTier, number> = {
   signature: 6,
   premium: 7,
 };
@@ -21,16 +21,31 @@ interface PlanInquiryModalProps {
   onClose: () => void;
 }
 
-const PLAN_DETAILS: Record<
+export const PLAN_DETAILS: Record<
   AiPlanId,
-  { label: string; credits?: number; setupFee?: number; periodLabel?: string }
+  {
+    label: string;
+    credits?: number;
+    setupFee?: number;
+    periodLabel?: string;
+    voiceRates?: Record<VoiceTier, number>;
+  }
 > = {
   Starter: { label: 'Starter (1,000 credits)', credits: 1000, setupFee: 15000 },
-  Growth: { label: 'Growth (2,000 credits / month)', credits: 2000, setupFee: 7500, periodLabel: '/ month' },
-  Scale: { label: 'Scale (5,000 credits / month)', credits: 5000, setupFee: 0, periodLabel: '/ month' },
+  Growth: { label: 'Growth (4,000 credits / month)', credits: 4000, setupFee: 7500, periodLabel: '/ month' },
+  Scale: {
+    label: 'Scale (10,000 credits / month)',
+    credits: 10000,
+    setupFee: 0,
+    periodLabel: '/ month',
+    voiceRates: { signature: 5.5, premium: 6.5 },
+  },
   Enterprise: { label: 'Enterprise (10+ lines)' },
   Custom: { label: 'Customise my plan' },
 };
+
+export const getPlanVoiceRates = (planId: AiPlanId): Record<VoiceTier, number> =>
+  PLAN_DETAILS[planId].voiceRates ?? DEFAULT_VOICE_RATES;
 
 export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
   isOpen,
@@ -84,7 +99,8 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
   const showLines = isEnterprise || isCustom;
 
   const planMeta = PLAN_DETAILS[selectedPlan];
-  const rate = VOICE_RATES[selectedVoice];
+  const planRates = getPlanVoiceRates(selectedPlan);
+  const rate = planRates[selectedVoice];
   const voiceLabel = `${selectedVoice === 'signature' ? 'Signature' : 'Premium'} voice (${
     isEnterprise ? 'Custom' : `₹${rate}/min`
   })`;
@@ -291,10 +307,10 @@ export const PlanInquiryModal: React.FC<PlanInquiryModalProps> = ({
                     className={inputClass}
                   >
                     <option value="signature">
-                      Signature voice {isEnterprise ? '(Custom)' : '(₹6 / min)'}
+                      Signature voice {isEnterprise ? '(Custom)' : `(₹${planRates.signature} / min)`}
                     </option>
                     <option value="premium">
-                      Premium voice {isEnterprise ? '(Custom)' : '(₹7 / min)'}
+                      Premium voice {isEnterprise ? '(Custom)' : `(₹${planRates.premium} / min)`}
                     </option>
                   </select>
                 </div>
