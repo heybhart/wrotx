@@ -439,7 +439,7 @@ export const AiCallingAgentsLanding: React.FC<AiCallingAgentsLandingProps> = ({ 
                   <b>₹6</b>per calling minute
                 </div>
                 <div>
-                  <b>15–20 days</b>to go live
+                  <b>7–10 days</b>to go live
                 </div>
               </div>
             </div>
